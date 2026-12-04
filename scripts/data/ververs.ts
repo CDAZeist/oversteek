@@ -33,6 +33,10 @@ const BEHEERDER_RIJK = "R";
 
 type ProvincieConfig = { slug: string; naam: string; pdokCode: string; actief: boolean };
 
+/** PDOK geeft provinciecodes soms als "26", soms als "PV26". Vergelijk alleen de cijfers. */
+const code = (c: unknown) => String(Number(String(c ?? "").replace(/\D/g, "")));
+const zelfde = (a: unknown, b: unknown) => code(a) === code(b) && code(a) !== "0";
+
 function log(...a: unknown[]) {
   console.log("[data]", ...a);
 }
@@ -223,7 +227,7 @@ async function main() {
   // Landelijke kaart: 12 provincies, sterk vereenvoudigd.
   const provFc = turf.featureCollection(
     prov.map((f) => {
-      const cfg = configs.find((c) => c.pdokCode === f.properties?.code);
+      const cfg = configs.find((c) => zelfde(c.pdokCode, f.properties?.code));
       return turf.feature(f.geometry, {
         code: f.properties?.code,
         naam: cfg?.naam ?? f.properties?.naam,
@@ -240,7 +244,7 @@ async function main() {
         code: f.properties?.code,
         naam: f.properties?.naam,
         slug: slugify(f.properties?.naam),
-        provincie: configs.find((c) => c.pdokCode === f.properties?.ligt_in_provincie_code)?.slug ?? null,
+        provincie: configs.find((c) => zelfde(c.pdokCode, f.properties?.ligt_in_provincie_code))?.slug ?? null,
       }),
     ) as Feature<Polygon | MultiPolygon>[],
   );
@@ -250,9 +254,10 @@ async function main() {
 
   for (const cfg of gekozen) {
     log(`Provincie ${cfg.naam} (${cfg.pdokCode})`);
-    const vlak = prov.find((f) => f.properties?.code === cfg.pdokCode);
-    if (!vlak) throw new Error(`Provincie ${cfg.pdokCode} niet gevonden bij PDOK`);
-    const gemeenten = gem.filter((f) => f.properties?.ligt_in_provincie_code === cfg.pdokCode);
+    const vlak = prov.find((f) => zelfde(f.properties?.code, cfg.pdokCode));
+    if (!vlak) throw new Error(`Provincie ${cfg.pdokCode} niet gevonden bij PDOK. Gevonden codes: ${prov.map((f) => f.properties?.code).join(", ")}`);
+    const gemeenten = gem.filter((f) => zelfde(f.properties?.ligt_in_provincie_code, cfg.pdokCode));
+    if (!gemeenten.length) throw new Error(`Geen gemeenten gevonden voor ${cfg.pdokCode}`);
     // NWB gme_id is het CBS-nummer zonder voorvoegsel; PDOK code is bijvoorbeeld "0335" of "GM0335".
     const gemeenteSlug: Record<string, string> = {};
     for (const g of gemeenten) gemeenteSlug[String(Number(String(g.properties?.code).replace(/\D/g, "")))] = slugify(g.properties?.naam);
