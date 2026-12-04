@@ -1,0 +1,14 @@
+{
+  "slug": "fryslan",
+  "naam": "Fryslân",
+  "pdokCode": "PV21",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-fryslan"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

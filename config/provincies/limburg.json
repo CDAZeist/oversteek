@@ -1,0 +1,14 @@
+{
+  "slug": "limburg",
+  "naam": "Limburg",
+  "pdokCode": "PV31",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-limburg"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

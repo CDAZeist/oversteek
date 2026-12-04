@@ -1,0 +1,14 @@
+{
+  "slug": "zuid-holland",
+  "naam": "Zuid-Holland",
+  "pdokCode": "PV28",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-zuid-holland"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

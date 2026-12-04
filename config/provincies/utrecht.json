@@ -1,0 +1,14 @@
+{
+  "slug": "utrecht",
+  "naam": "Utrecht",
+  "pdokCode": "PV26",
+  "actief": true,
+  "intro": "Waar steek jij met angst over? Wij willen weten welke oversteek op een provinciale weg in jouw gemeente het gevaarlijkst is. Nomineer de plek. Bij de winnaar staat onze kandidaat in de ochtendspits.",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-utrecht"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

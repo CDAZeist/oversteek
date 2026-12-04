@@ -1,0 +1,14 @@
+{
+  "slug": "flevoland",
+  "naam": "Flevoland",
+  "pdokCode": "PV24",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-flevoland"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

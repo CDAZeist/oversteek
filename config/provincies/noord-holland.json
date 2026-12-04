@@ -1,0 +1,14 @@
+{
+  "slug": "noord-holland",
+  "naam": "Noord-Holland",
+  "pdokCode": "PV27",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-noord-holland"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

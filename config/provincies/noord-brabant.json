@@ -1,0 +1,14 @@
+{
+  "slug": "noord-brabant",
+  "naam": "Noord-Brabant",
+  "pdokCode": "PV30",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-noord-brabant"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "groningen",
+  "naam": "Groningen",
+  "pdokCode": "PV20",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-groningen"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

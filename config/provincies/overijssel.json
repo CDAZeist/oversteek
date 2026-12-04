@@ -1,0 +1,14 @@
+{
+  "slug": "overijssel",
+  "naam": "Overijssel",
+  "pdokCode": "PV23",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-overijssel"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

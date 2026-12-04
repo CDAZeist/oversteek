@@ -1,0 +1,14 @@
+{
+  "slug": "gelderland",
+  "naam": "Gelderland",
+  "pdokCode": "PV25",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-gelderland"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

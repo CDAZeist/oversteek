@@ -1,0 +1,14 @@
+{
+  "slug": "drenthe",
+  "naam": "Drenthe",
+  "pdokCode": "PV22",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-drenthe"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

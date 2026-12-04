@@ -1,0 +1,14 @@
+{
+  "slug": "zeeland",
+  "naam": "Zeeland",
+  "pdokCode": "PV29",
+  "actief": false,
+  "intro": "",
+  "mailtool": {
+    "lapostaLijstId": null,
+    "tag": "oversteek-zeeland"
+  },
+  "snelheden": null,
+  "kandidaten": [],
+  "contactpersonen": {}
+}

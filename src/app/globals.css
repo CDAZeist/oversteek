@@ -1,0 +1,60 @@
+/* Startwaarden campagnehuisstijl. Nog controleren tegen cda.nl en het huisstijlhandboek. */
+:root {
+  --blauw: #3c415d;
+  --groen: #2cc84d;
+  --groen-donker: #1a7f31; /* groene tekst op wit: 5,1:1, haalt WCAG AA */
+  --oranje: #ff8f1f;
+  --lichtblauw: #34b4e4;
+  --zand: #eee9e2;
+  --wit: #fff;
+  --ruimte: clamp(1rem, 4vw, 2.5rem);
+  --max: 72rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Montserrat, system-ui, sans-serif;
+  color: var(--blauw);
+  background: var(--wit);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-weight: 800; line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); }
+h2 { font-size: clamp(1.4rem, 4vw, 2rem); }
+.punt { color: var(--groen); } /* decoratief, krijgt aria-hidden */
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--ruimte); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--wit); padding: .5rem 1rem; z-index: 10; }
+:focus-visible { outline: 3px solid var(--lichtblauw); outline-offset: 2px; }
+
+.kop { background: var(--wit); border-bottom: 1px solid #e4e0da; }
+.kop__in { display: flex; align-items: center; gap: 1rem; min-height: 4rem; }
+.logo { font-weight: 800; font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; color: var(--groen-donker); }
+.kop__titel { font-weight: 600; text-decoration: none; }
+
+.voet { background: var(--blauw); color: var(--wit); margin-top: 4rem; padding: 2rem 0; }
+.voet__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.voet ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; }
+
+.knop {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--groen); color: var(--blauw); /* 4,5:1, haalt WCAG AA */
+  font: 600 1rem/1 Montserrat, sans-serif; text-decoration: none;
+  border: 0; border-radius: 999px; padding: 1rem 1.5rem; min-height: 48px; cursor: pointer;
+}
+.knop::after { content: "→"; }
+.knop:hover { background: var(--blauw); color: var(--wit); }
+
+.vlak { background: var(--zand); padding: var(--ruimte) 0; }
+.sectie { padding: var(--ruimte) 0; }
+
+.kaart { width: 100%; height: min(70vh, 560px); border-radius: 8px; overflow: hidden; background: var(--zand); }
+.legenda { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.legenda span { display: inline-block; width: 1.5rem; height: 4px; vertical-align: middle; margin-right: .4rem; }
+.cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.cijfers div { background: var(--zand); padding: 1rem; border-radius: 8px; }
+.cijfers strong { display: block; font-size: 1.8rem; font-weight: 800; }
+.klein { font-size: .875rem; }
