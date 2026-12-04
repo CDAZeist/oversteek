@@ -48,8 +48,9 @@ export default function ProvincieKaart({ provincie }: { provincie: string }) {
       });
       const fc = await (await fetch(`${d}/provincie.geojson`)).json();
       const b = new maplibregl.LngLatBounds();
-      const voeg = (c: any): void => (typeof c[0] === "number" ? void b.extend(c) : c.forEach(voeg));
-      fc.features.forEach((f: any) => voeg(f.geometry.coordinates));
+      type Coords = number[] | Coords[];
+      const voeg = (c: Coords): void => (typeof c[0] === "number" ? void b.extend(c as [number, number]) : (c as Coords[]).forEach(voeg));
+      fc.features.forEach((f: { geometry: { coordinates: Coords } }) => voeg(f.geometry.coordinates));
       map.fitBounds(b, { padding: 20, duration: 0 });
 
       const popup = new maplibregl.Popup({ closeButton: true });

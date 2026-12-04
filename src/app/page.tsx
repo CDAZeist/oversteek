@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { provincies } from "@/lib/config";
 
 export default function Home() {
@@ -10,7 +11,7 @@ export default function Home() {
       <ul>
         {provincies().map((p) => (
           <li key={p.slug}>
-            <a href={`/${p.slug}`}>{p.naam}</a>
+            <Link href={`/${p.slug}`}>{p.naam}</Link>
             {p.actief ? "" : " (doet binnenkort mee)"}
           </li>
         ))}

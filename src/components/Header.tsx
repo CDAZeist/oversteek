@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Header() {
   return (
     <header className="kop">
@@ -6,7 +8,7 @@ export default function Header() {
           {/* Tijdelijk woordmerk. Vervang door het officiële logo (public/cda-logo.svg). */}
           <span aria-hidden="true">CDA</span>
         </a>
-        <a href="/" className="kop__titel">De gevaarlijkste oversteek</a>
+        <Link href="/" className="kop__titel">De gevaarlijkste oversteek</Link>
       </div>
     </header>
   );
