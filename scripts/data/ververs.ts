@@ -130,13 +130,13 @@ async function wegvakken(bbox: number[]) {
 
 function wegFeature(f: Feature, gemeenteSlug: Record<string, string>): Feature<LineString | MultiLineString> {
   const p = f.properties ?? {};
-  const wegnummer = p.wegnummer ? String(p.wegnummer).replace(/^0+/, "") : null;
+  const wegnummer = p.wegnummer ? String(p.wegnummer).trim().replace(/^0+/, "") : null;
   return {
     type: "Feature",
     geometry: f.geometry as LineString | MultiLineString,
     properties: {
       wvk: Number(p.wvk_id),
-      weg: p.routeltr && p.routenr ? `${p.routeltr}${p.routenr}` : wegnummer ? `N${wegnummer}` : null,
+      weg: p.routeltr && p.routenr ? `${p.routeltr}${p.routenr}` : wegnummer ? (/^[A-Z]/i.test(wegnummer) ? wegnummer.toUpperCase() : `N${wegnummer}`) : null,
       straat: p.stt_naam ?? null,
       gemeente: gemeenteSlug[String(p.gme_id)] ?? null,
       beheerder: p.wegbehnaam ?? null,
@@ -274,7 +274,11 @@ async function main() {
         return false;
       }
     };
-    const prvWegen = p.filter(binnen).map((f) => wegFeature(f, gemeenteSlug));
+    // Alleen wegen die deze provincie zelf beheert. Wegen van een buurprovincie doen niet mee.
+    const eigen = (f: Feature) => slugify(String(f.properties?.wegbehnaam ?? "")).includes(slugify(cfg.naam));
+    const buur = p.filter(binnen).filter((f) => !eigen(f));
+    if (buur.length) log(`  ${buur.length} wegvakken van een buurprovincie overgeslagen`);
+    const prvWegen = p.filter(binnen).filter(eigen).map((f) => wegFeature(f, gemeenteSlug));
     const rijkWegen = r.filter(binnen).map((f) => wegFeature(f, gemeenteSlug));
     const beheerders = [...new Set(prvWegen.map((f) => f.properties?.beheerder))];
     log(`  ${prvWegen.length} provinciale wegvakken, ${rijkWegen.length} rijkswegvakken. Beheerders: ${beheerders.join(", ")}`);
