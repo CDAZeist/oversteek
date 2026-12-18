@@ -29,3 +29,9 @@ Bronnen:
 3. Draai `npm run data -- <provincie>`.
 
 Centrale datums en regels staan in `config/campagne.json`.
+
+## Lokale raadsleden
+
+`config/raadsleden/<provincie>.json` bevat per gemeente de lokale CDA'ers met naam, rol en foto. De foto's staan in `public/raadsleden/<provincie>/<gemeente>/`. Bron en aandachtspunten: `docs/raadsleden-check.md`. Werk dit met de hand bij als een fractie verandert.
+
+Tikt iemand een plek aan die niet aan een provinciale weg ligt, dan kan die persoon een melding doen voor de lokale afdeling (`/api/melding`). Die telt niet mee als nominatie. De meldingen staan nu tijdelijk in het geheugen van de server. In stap 4 gaan ze naar het adres in `meldingenNaar` in `config/campagne.json`.

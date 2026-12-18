@@ -5,6 +5,8 @@ import maplibregl from "maplibre-gl";
 import { achtergrond, passend } from "@/lib/kaart";
 import { afstandMeter, controleerPin, UITLEG, type GemeenteData, type PinUitslag } from "@/lib/geo";
 import campagne from "../../config/campagne.json";
+import type { Lid } from "@/lib/raadsleden";
+import LokaleMelding from "./LokaleMelding";
 import NominatieFormulier from "./NominatieFormulier";
 import { plekLabel, type Plek } from "@/lib/nominaties";
 import { Pijl, Zoek } from "./Iconen";
@@ -20,16 +22,16 @@ export type ZichtbareNominatie = {
   soort: Plek;
 };
 
-type Props = { provincie: string; gemeente: string; gemeenteNaam: string; open: boolean; nominaties: ZichtbareNominatie[] };
+type Props = { provincie: string; gemeente: string; gemeenteNaam: string; open: boolean; nominaties: ZichtbareNominatie[]; leden: Lid[] };
 
 type Stap =
   | { soort: "kies" }
-  | { soort: "geweigerd"; uitslag: Extract<PinUitslag, { ok: false }> }
+  | { soort: "geweigerd"; pin: [number, number]; uitslag: Extract<PinUitslag, { ok: false }> }
   | { soort: "bedoel-je"; pin: [number, number]; uitslag: Extract<PinUitslag, { ok: true }>; kandidaten: ZichtbareNominatie[] }
   | { soort: "nieuw"; pin: [number, number]; uitslag: Extract<PinUitslag, { ok: true }> }
   | { soort: "steun"; nominatie: ZichtbareNominatie };
 
-export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nominaties }: Props) {
+export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nominaties, leden }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const kaart = useRef<maplibregl.Map | null>(null);
   const marker = useRef<maplibregl.Marker | null>(null);
@@ -44,7 +46,7 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
     marker.current?.remove();
     marker.current = new maplibregl.Marker({ color: "#ff8f1f" }).setLngLat(lngLat).addTo(kaart.current);
     const u = controleerPin(lngLat, data.current);
-    if (!u.ok) setStap({ soort: "geweigerd", uitslag: u });
+    if (!u.ok) setStap({ soort: "geweigerd", pin: lngLat, uitslag: u });
     else {
       const dichtbij = nominaties
         .map((n) => ({ n, m: afstandMeter(n.lngLat, lngLat) }))
@@ -134,7 +136,11 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
       </ul>
 
       <div ref={melding} aria-live="polite">
-        {stap.soort === "geweigerd" && (
+        {stap.soort === "geweigerd" && stap.uitslag.reden === "geen-provinciale-weg" && (
+          <LokaleMelding key={stap.pin.join()} provincie={provincie} gemeente={gemeente} gemeenteNaam={gemeenteNaam} leden={leden} lngLat={stap.pin} />
+        )}
+
+        {stap.soort === "geweigerd" && stap.uitslag.reden !== "geen-provinciale-weg" && (
           <div className="melding" role="alert">
             <strong>
               {stap.uitslag.reden === "rijksweg" && stap.uitslag.weg ? `De ${stap.uitslag.weg} doet niet mee.` : "Deze plek doet niet mee."}

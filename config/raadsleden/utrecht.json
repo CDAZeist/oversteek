@@ -1,0 +1,647 @@
+{
+  "amersfoort": {
+    "afdeling": "CDA Amersfoort",
+    "bron": "https://www.cda.nl/utrecht/amersfoort/mensen/",
+    "leden": [
+      {
+        "naam": "Alex Engbers",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/amersfoort/alex-engbers.jpg"
+      },
+      {
+        "naam": "Angeliek Noortman-Nieuwendijk",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/amersfoort/angeliek-noortman-nieuwendijk.jpg"
+      },
+      {
+        "naam": "Frits van Dasselaar",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/amersfoort/frits-van-dasselaar.jpg"
+      },
+      {
+        "naam": "David van Swol",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/amersfoort/david-van-swol.jpg"
+      },
+      {
+        "naam": "Micheline Paffen - Zeenni",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/amersfoort/micheline-paffen-zeenni.jpg"
+      }
+    ]
+  },
+  "baarn": {
+    "afdeling": "CDA Baarn",
+    "bron": "https://www.cda.nl/utrecht/baarn/mensen/",
+    "leden": [
+      {
+        "naam": "Rik van Hardeveld",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/baarn/rik-van-hardeveld.jpg"
+      },
+      {
+        "naam": "Fedde van der Herberg",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/baarn/fedde-van-der-herberg.jpg"
+      },
+      {
+        "naam": "Simon Bremmer",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/baarn/simon-bremmer.jpg"
+      }
+    ]
+  },
+  "bunnik": {
+    "afdeling": "CDA Bunnik",
+    "bron": "https://www.cda.nl/utrecht/bunnik/",
+    "leden": []
+  },
+  "bunschoten": {
+    "afdeling": "CDA Bunschoten",
+    "bron": "https://www.cda.nl/utrecht/bunschoten/onze-mensen./",
+    "leden": [
+      {
+        "naam": "Christiaan Buis",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/bunschoten/christiaan-buis.jpg"
+      },
+      {
+        "naam": "Jochen-Hein Dijkhuizen",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/bunschoten/jochen-hein-dijkhuizen.jpg"
+      },
+      {
+        "naam": "Manuel Zwaan",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/bunschoten/manuel-zwaan.jpg"
+      },
+      {
+        "naam": "Madelon Meester",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/bunschoten/madelon-meester.jpg"
+      }
+    ]
+  },
+  "de-bilt": {
+    "afdeling": "CDA De Bilt",
+    "bron": "https://www.cda.nl/utrecht/de-bilt/mensen/",
+    "leden": [
+      {
+        "naam": "Peter Flierman",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/de-bilt/peter-flierman.jpg"
+      },
+      {
+        "naam": "Bronne Pot",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/de-bilt/bronne-pot.jpg"
+      },
+      {
+        "naam": "Deborah Versluis - van Boetzelaer",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/de-bilt/deborah-versluis-van-boetzelaer.jpg"
+      },
+      {
+        "naam": "Werner de Groot",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/de-bilt/werner-de-groot.jpg"
+      }
+    ]
+  },
+  "de-ronde-venen": {
+    "afdeling": "CDA De Ronde Venen",
+    "bron": "https://www.cda.nl/utrecht/de-ronde-venen/mensen/",
+    "leden": [
+      {
+        "naam": "Coos Brouwer",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/coos-brouwer.jpg"
+      },
+      {
+        "naam": "Lars van der Kroon",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/lars-van-der-kroon.jpg"
+      },
+      {
+        "naam": "Willem van Schaick",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/willem-van-schaick.jpg"
+      },
+      {
+        "naam": "Klaas Jan Dijkstra",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/klaas-jan-dijkstra.jpg"
+      },
+      {
+        "naam": "Rody van der Pouw-Kraan",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/rody-van-der-pouw-kraan.jpg"
+      },
+      {
+        "naam": "Amber Beijer",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/de-ronde-venen/amber-beijer.jpg"
+      }
+    ]
+  },
+  "eemnes": {
+    "afdeling": "CDA Eemnes",
+    "bron": "https://www.cda.nl/utrecht/eemnes/mensen/",
+    "leden": [
+      {
+        "naam": "Pieter Seldenrijk",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/eemnes/pieter-seldenrijk.jpg"
+      },
+      {
+        "naam": "Natasja Bunt",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/eemnes/natasja-bunt.jpg"
+      },
+      {
+        "naam": "Roderick de Jong",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/eemnes/roderick-de-jong.jpg"
+      },
+      {
+        "naam": "Kees de Heus",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/eemnes/kees-de-heus.jpg"
+      },
+      {
+        "naam": "Mirjam Havinga",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/eemnes/mirjam-havinga.jpg"
+      }
+    ]
+  },
+  "houten": {
+    "afdeling": "CDA Houten",
+    "bron": "https://www.cda.nl/utrecht/houten/mensen/",
+    "leden": [
+      {
+        "naam": "Willem Boshuis",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/houten/willem-boshuis.jpg"
+      },
+      {
+        "naam": "Linda Hazenkamp",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/houten/linda-hazenkamp.jpg"
+      },
+      {
+        "naam": "Robert Pelleboer",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/houten/robert-pelleboer.jpg"
+      }
+    ]
+  },
+  "ijsselstein": {
+    "afdeling": "CDA IJsselstein",
+    "bron": "https://www.cda.nl/utrecht/ijsselstein/mensen/",
+    "leden": [
+      {
+        "naam": "Frank van Kippersluis",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/ijsselstein/frank-van-kippersluis.jpg"
+      },
+      {
+        "naam": "Jessica ten Haaf",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/ijsselstein/jessica-ten-haaf.jpg"
+      },
+      {
+        "naam": "Björn Kolbeek",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/ijsselstein/bjorn-kolbeek.jpg"
+      },
+      {
+        "naam": "Bart Kooij",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/ijsselstein/bart-kooij.jpg"
+      }
+    ]
+  },
+  "leusden": {
+    "afdeling": "CDA Leusden",
+    "bron": "https://www.cda.nl/utrecht/leusden/mensen/",
+    "leden": [
+      {
+        "naam": "Timo Beumer",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/leusden/timo-beumer.jpg"
+      },
+      {
+        "naam": "Anneloes van Dijk - Reichardt",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/leusden/anneloes-van-dijk-reichardt.jpg"
+      },
+      {
+        "naam": "Leo Kerkhof",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/leusden/leo-kerkhof.jpg"
+      },
+      {
+        "naam": "Bas van Os",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/leusden/bas-van-os.jpg"
+      }
+    ]
+  },
+  "lopik": {
+    "afdeling": "CDA Lopik",
+    "bron": "https://www.cda.nl/utrecht/lopik/mensen/",
+    "leden": [
+      {
+        "naam": "Connie Hogendoorn",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/lopik/connie-hogendoorn.jpg"
+      },
+      {
+        "naam": "Tirza van Woudenbergh-van der Stok",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/lopik/tirza-van-woudenbergh-van-der-stok.jpg"
+      },
+      {
+        "naam": "Adrie Strien",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/lopik/adrie-strien.jpg"
+      },
+      {
+        "naam": "Gerrit Spelt",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/lopik/gerrit-spelt.jpg"
+      }
+    ]
+  },
+  "montfoort": {
+    "afdeling": "CDA Montfoort",
+    "bron": "https://www.cda.nl/utrecht/montfoort/mensen/",
+    "leden": [
+      {
+        "naam": "Marja van Kooten",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/montfoort/marja-van-kooten.jpg"
+      },
+      {
+        "naam": "Erwin Verweij",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/montfoort/erwin-verweij.jpg"
+      },
+      {
+        "naam": "Kees van Dalen",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/montfoort/kees-van-dalen.jpg"
+      }
+    ]
+  },
+  "nieuwegein": {
+    "afdeling": "CDA Nieuwegein",
+    "bron": "https://www.cda.nl/utrecht/nieuwegein/mensen/",
+    "leden": [
+      {
+        "naam": "Helen Adriani",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/nieuwegein/helen-adriani.jpg"
+      },
+      {
+        "naam": "Sevim Aksakal-Ongan",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/nieuwegein/sevim-aksakal-ongan.jpg"
+      },
+      {
+        "naam": "Mart Hack",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/nieuwegein/mart-hack.jpg"
+      }
+    ]
+  },
+  "oudewater": {
+    "afdeling": "CDA Oudewater",
+    "bron": "https://www.cda.nl/utrecht/oudewater/mensen/",
+    "leden": [
+      {
+        "naam": "Martine Hokken",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/oudewater/martine-hokken.jpg"
+      },
+      {
+        "naam": "Leendert Oosterom",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/oudewater/leendert-oosterom.jpg"
+      },
+      {
+        "naam": "Lies van Achthoven",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/oudewater/lies-van-achthoven.jpg"
+      },
+      {
+        "naam": "Dick van de Bunt",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/oudewater/dick-van-de-bunt.jpg"
+      },
+      {
+        "naam": "Dick Stapel",
+        "rol": "Wethouder",
+        "foto": "/raadsleden/utrecht/oudewater/dick-stapel.jpg"
+      }
+    ]
+  },
+  "renswoude": {
+    "afdeling": "CDA Renswoude",
+    "bron": "https://www.cda.nl/utrecht/renswoude/mensen/",
+    "leden": [
+      {
+        "naam": "Leo Verkerk",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/renswoude/leo-verkerk.jpg"
+      },
+      {
+        "naam": "Mariet Wolswinkel-Donken",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/renswoude/mariet-wolswinkel-donken.jpg"
+      }
+    ]
+  },
+  "rhenen": {
+    "afdeling": "CDA Rhenen",
+    "bron": "https://www.cda.nl/utrecht/rhenen/mensen/",
+    "leden": [
+      {
+        "naam": "Bert Fintelman",
+        "rol": "Kandidaat",
+        "foto": "/raadsleden/utrecht/rhenen/bert-fintelman.jpg"
+      },
+      {
+        "naam": "Linda Versteeg-Veldhuizen",
+        "rol": "Kandidaat",
+        "foto": "/raadsleden/utrecht/rhenen/linda-versteeg-veldhuizen.jpg"
+      },
+      {
+        "naam": "Fius van Laar",
+        "rol": "Kandidaat",
+        "foto": "/raadsleden/utrecht/rhenen/fius-van-laar.jpg"
+      }
+    ]
+  },
+  "soest": {
+    "afdeling": "CDA Soest",
+    "bron": "https://www.cda.nl/utrecht/soest/mensen/",
+    "leden": [
+      {
+        "naam": "Gusta Willems",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/soest/gusta-willems.jpg"
+      }
+    ]
+  },
+  "stichtse-vecht": {
+    "afdeling": "CDA Stichtse Vecht",
+    "bron": "https://www.cda.nl/utrecht/stichtse-vecht/mensen/",
+    "leden": [
+      {
+        "naam": "Marlous Scherpenzeel - van Schie",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/marlous-scherpenzeel-van-schie.jpg"
+      },
+      {
+        "naam": "Sarah van Lindenberg - Hess",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/sarah-van-lindenberg-hess.jpg"
+      },
+      {
+        "naam": "Pim van Rossum Rengelink",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/pim-van-rossum-rengelink.jpg"
+      },
+      {
+        "naam": "Jan Wouter van Wijngaarden",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/jan-wouter-van-wijngaarden.jpg"
+      },
+      {
+        "naam": "Wido Dijkstra",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/wido-dijkstra.jpg"
+      },
+      {
+        "naam": "Jan Buitenhuis",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/stichtse-vecht/jan-buitenhuis.jpg"
+      }
+    ]
+  },
+  "utrecht": {
+    "afdeling": "CDA Utrecht",
+    "bron": "https://www.cda.nl/utrecht/utrecht/mensen/",
+    "leden": [
+      {
+        "naam": "Bert van Steeg",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/bert-van-steeg.jpg"
+      },
+      {
+        "naam": "Marina Slijkerman",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/marina-slijkerman.jpg"
+      },
+      {
+        "naam": "Job van den Broek",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/job-van-den-broek.jpg"
+      },
+      {
+        "naam": "Ellis te Riele",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/ellis-te-riele.jpg"
+      },
+      {
+        "naam": "Wijnand Staal",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/wijnand-staal.jpg"
+      },
+      {
+        "naam": "Hessel Stellinga",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/utrecht/hessel-stellinga.jpg"
+      }
+    ]
+  },
+  "utrechtse-heuvelrug": {
+    "afdeling": "CDA Utrechtse Heuvelrug",
+    "bron": "https://www.cda.nl/utrecht/utrechtse-heuvelrug/mensen/",
+    "leden": [
+      {
+        "naam": "Marina Roelofsen",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/utrechtse-heuvelrug/marina-roelofsen.jpg"
+      },
+      {
+        "naam": "Werner van Katwijk",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/utrechtse-heuvelrug/werner-van-katwijk.jpg"
+      },
+      {
+        "naam": "Anne-Lize van Leeuwen",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/utrechtse-heuvelrug/anne-lize-van-leeuwen.jpg"
+      },
+      {
+        "naam": "Douwe de Vries",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/utrechtse-heuvelrug/douwe-de-vries.jpg"
+      }
+    ]
+  },
+  "veenendaal": {
+    "afdeling": "CDA Veenendaal",
+    "bron": "https://www.cda.nl/utrecht/veenendaal/mensen/",
+    "leden": [
+      {
+        "naam": "Harold Schonewille",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/veenendaal/harold-schonewille.jpg"
+      },
+      {
+        "naam": "Alies Katerberg",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/veenendaal/alies-katerberg.jpg"
+      },
+      {
+        "naam": "Frank Buijs",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/veenendaal/frank-buijs.jpg"
+      }
+    ]
+  },
+  "vijfheerenlanden": {
+    "afdeling": "CDA Vijfheerenlanden",
+    "bron": "https://www.cdavijfheerenlanden.nl/mensen/",
+    "leden": [
+      {
+        "naam": "Wilco van Snippenberg",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/wilco-van-snippenberg.jpg"
+      },
+      {
+        "naam": "Ridvan Elmaci",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/ridvan-elmaci.jpg"
+      },
+      {
+        "naam": "Eline den Hartog",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/eline-den-hartog.jpg"
+      },
+      {
+        "naam": "Jan van Bruchem",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/jan-van-bruchem.jpg"
+      },
+      {
+        "naam": "Marcel Verweij",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/marcel-verweij.jpg"
+      },
+      {
+        "naam": "Maria de Jong - Middelkoop",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/vijfheerenlanden/maria-de-jong-middelkoop.jpg"
+      }
+    ]
+  },
+  "wijk-bij-duurstede": {
+    "afdeling": "CDA Wijk bij Duurstede",
+    "bron": "https://www.cda.nl/utrecht/wijk-bij-duurstede/mensen/",
+    "leden": [
+      {
+        "naam": "Gerard Migchels",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/wijk-bij-duurstede/gerard-migchels.jpg"
+      },
+      {
+        "naam": "Robbert Peek",
+        "rol": "Kandidaat",
+        "foto": "/raadsleden/utrecht/wijk-bij-duurstede/robbert-peek.jpg"
+      },
+      {
+        "naam": "Tristan van der Wal",
+        "rol": "Kandidaat",
+        "foto": "/raadsleden/utrecht/wijk-bij-duurstede/tristan-van-der-wal.jpg"
+      }
+    ]
+  },
+  "woerden": {
+    "afdeling": "CDA Woerden",
+    "bron": "https://www.cda.nl/utrecht/woerden/onze-mensen/",
+    "leden": [
+      {
+        "naam": "Iozefina Paulet",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/iozefina-paulet.jpg"
+      },
+      {
+        "naam": "Rumo van Aalst",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/rumo-van-aalst.jpg"
+      },
+      {
+        "naam": "Ivo van der Tol",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/ivo-van-der-tol.jpg"
+      },
+      {
+        "naam": "Marco van Schaik",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/marco-van-schaik.jpg"
+      },
+      {
+        "naam": "John Boere",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/john-boere.jpg"
+      },
+      {
+        "naam": "Pascal Vonk",
+        "rol": "Fractielid",
+        "foto": "/raadsleden/utrecht/woerden/pascal-vonk.jpg"
+      }
+    ]
+  },
+  "woudenberg": {
+    "afdeling": "CDA Woudenberg",
+    "bron": "https://www.cda.nl/utrecht/woudenberg/mensen/",
+    "leden": [
+      {
+        "naam": "Co Meerveld",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/woudenberg/co-meerveld.jpg"
+      },
+      {
+        "naam": "Esther van der Hart - van Dijk",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/woudenberg/esther-van-der-hart-van-dijk.jpg"
+      }
+    ]
+  },
+  "zeist": {
+    "afdeling": "CDA Zeist",
+    "bron": "https://www.cda.nl/utrecht/zeist/mensen/",
+    "leden": [
+      {
+        "naam": "Vincent van Voorden",
+        "rol": "Fractievoorzitter",
+        "foto": "/raadsleden/utrecht/zeist/vincent-van-voorden.jpg"
+      },
+      {
+        "naam": "Suzanne de Olde",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/zeist/suzanne-de-olde.jpg"
+      },
+      {
+        "naam": "Marcel Fluitman",
+        "rol": "Raadslid",
+        "foto": "/raadsleden/utrecht/zeist/marcel-fluitman.jpg"
+      }
+    ]
+  }
+}

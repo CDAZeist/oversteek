@@ -5,5 +5,6 @@
   "verwijderNa": "2027-04-30T23:59:59+02:00",
   "maxAfstandTotWegMeter": 50,
   "zoekBestaandeNominatieMeter": 100,
-  "ongevallenVanafJaar": 2020
+  "ongevallenVanafJaar": 2020,
+  "meldingenNaar": null
 }

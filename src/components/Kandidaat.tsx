@@ -1,4 +1,5 @@
 import type { Kandidaat as K } from "@/lib/config";
+import type { Lid } from "@/lib/raadsleden";
 import { Punt } from "./Stapel";
 
 const initialen = (naam: string) =>
@@ -9,7 +10,7 @@ const initialen = (naam: string) =>
     .filter((_, i, a) => i === 0 || i === a.length - 1)
     .join("");
 
-function Portret({ k, klein }: { k: K; klein?: boolean }) {
+function Portret({ k, klein }: { k: Pick<K, "naam" | "foto">; klein?: boolean }) {
   return (
     <div className={klein ? "portret portret--klein" : "portret"}>
       {k.foto ? (
@@ -32,6 +33,19 @@ export function KandidaatKaart({ k }: { k: K }) {
         {k.lijsttrekker && <span className="kkaart__label">Lijsttrekker</span>}
         <h3>{k.naam}</h3>
         <p className="hint">{k.woonplaats}</p>
+      </div>
+    </li>
+  );
+}
+
+/** Kaartje van een lokaal raadslid. Zonder foto tonen we initialen in een groene cirkel. */
+export function LidKaart({ lid }: { lid: Lid }) {
+  return (
+    <li className="kkaart kkaart--lid">
+      <Portret k={lid} klein />
+      <div>
+        <h3>{lid.naam}</h3>
+        <p className="hint">{lid.rol}</p>
       </div>
     </li>
   );

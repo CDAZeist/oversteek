@@ -7,7 +7,8 @@ import { nominatiesVan, plekLabel } from "@/lib/nominaties";
 import { fase, periode } from "@/lib/fase";
 import { Nomineren } from "@/components/Kaarten";
 import Stapel, { Punt } from "@/components/Stapel";
-import Kandidaat from "@/components/Kandidaat";
+import Kandidaat, { LidKaart } from "@/components/Kandidaat";
+import { afdeling } from "@/lib/raadsleden";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,7 @@ export default async function GemeentePagina({ params }: Params) {
 
   const nominaties = nominatiesVan(prov, slug);
   const kandidaten = cfg.kandidaten.filter((k) => k.gemeenten.includes(slug)).sort((a, b) => a.plek - b.plek);
+  const lokaal = afdeling(prov, slug);
   const f = fase();
 
   return (
@@ -69,6 +71,7 @@ export default async function GemeentePagina({ params }: Params) {
           gemeente={slug}
           gemeenteNaam={naam}
           open={f === "open"}
+          leden={lokaal?.leden ?? []}
           nominaties={nominaties.map(({ id, lngLat, weg, straat, steun, woonplaats, waarom, soort }) => ({ id, lngLat, weg, straat, steun, woonplaats, waarom, soort }))}
         />
       </section>
@@ -112,6 +115,18 @@ export default async function GemeentePagina({ params }: Params) {
           <p style={{ marginTop: "2rem" }}><Link href={`/${prov}#kandidaten`}>Bekijk al onze kandidaten in {cfg.naam}</Link></p>
         </div>
       </section>
+
+      {lokaal && lokaal.leden.length > 0 && (
+        <section className="wrap sectie" id="lokaal">
+          <h2>
+            {lokaal.afdeling}<Punt />
+          </h2>
+          <p className="lead">Deze mensen zetten zich in {naam} voor jou in. Ligt jouw plek niet aan een provinciale weg? Dan kun je het bij hen melden.</p>
+          <ul className="kandidaten">
+            {lokaal.leden.map((l) => <LidKaart key={l.naam} lid={l} />)}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

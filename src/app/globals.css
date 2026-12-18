@@ -235,7 +235,13 @@ fieldset.veld { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
 .kkaart__nr { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem; border-radius: 999px; background: var(--blauw); color: var(--wit); font-family: var(--kop); font-weight: 900; font-size: .9rem; margin-right: .35rem; }
 .kkaart__label { display: inline-block; background: var(--groen); color: var(--blauw-donker); font-family: var(--kop); font-weight: 900; font-size: .75rem; text-transform: uppercase; padding: .3rem .5rem; vertical-align: middle; }
 .kandidaat + .kandidaat { margin-top: 2.5rem; }
+.kkaart--lid .portret .leeg { background: var(--groen); }
+.gezichten { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .gezichten { grid-template-columns: repeat(3, 1fr); } }
+.gezichten .portret--klein { width: 4.5rem; }
+.gezichten .kkaart { grid-template-columns: 4.5rem 1fr; }
 .portret .leeg { background: var(--wit); }
 .plektag { display: block; width: fit-content; background: var(--blauw); color: var(--wit); font-family: var(--kop); font-weight: 900; font-size: .75rem; text-transform: uppercase; letter-spacing: .02em; padding: .3rem .55rem; margin-bottom: .4rem; }
 .kop__naam, .kop .knop { white-space: nowrap; }
 @media (max-width: 30rem) { .kop .knop { padding: .65rem 1rem; font-size: .9375rem; } .logo { width: 44px; height: 44px; } }
+.nomineren [aria-live] { scroll-margin-top: 5.5rem; }
