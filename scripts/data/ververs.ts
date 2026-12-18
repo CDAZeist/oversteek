@@ -31,7 +31,13 @@ const BRON_ZIP = (jaar: number) => `https://downloads.rijkswaterstaatdata.nl/bro
 const BEHEERDER_PROVINCIE = "P";
 const BEHEERDER_RIJK = "R";
 
-type ProvincieConfig = { slug: string; naam: string; pdokCode: string; actief: boolean };
+type ProvincieConfig = {
+  slug: string;
+  naam: string;
+  pdokCode: string;
+  actief: boolean;
+  snelheden: { wfs: string; typeName: string; bron: string } | null;
+};
 
 /** PDOK geeft provinciecodes soms als "26", soms als "PV26". Vergelijk alleen de cijfers. */
 const code = (c: unknown) => String(Number(String(c ?? "").replace(/\D/g, "")));
@@ -206,6 +212,30 @@ async function ongevallen(): Promise<{ perWegvak: Map<number, number>; jaren: nu
   return { perWegvak, jaren };
 }
 
+
+// ---------- Snelheden (per provincie, waar beschikbaar) ----------
+
+/** Haalt de snelheden op via de WFS van de provincie. Velden verschillen per provincie, dus we bewaren ze ongewijzigd. */
+async function snelheden(cfg: ProvincieConfig): Promise<FeatureCollection | null> {
+  if (!cfg.snelheden) return null;
+  const { wfs, typeName } = cfg.snelheden;
+  const url = `${wfs}?service=WFS&version=2.0.0&request=GetFeature&typeNames=${encodeURIComponent(typeName)}&outputFormat=application/json&srsName=EPSG:4326`;
+  try {
+    const fc = await getJson(url);
+    // WFS 2.0 met EPSG:4326 kan lat,lon teruggeven. Draai om als de eerste waarde op een breedtegraad lijkt.
+    const eerste = JSON.stringify(fc.features?.[0]?.geometry?.coordinates ?? []).match(/-?\d+\.\d+/g);
+    if (eerste && Number(eerste[0]) > 50) {
+      const draai = (c: any): any => (typeof c[0] === "number" ? [c[1], c[0]] : c.map(draai));
+      for (const f of fc.features) f.geometry.coordinates = draai(f.geometry.coordinates);
+    }
+    log(`  ${fc.features.length} snelheidsvakken. Velden: ${Object.keys(fc.features[0]?.properties ?? {}).join(", ")}`);
+    return fc;
+  } catch (e) {
+    log(`  Snelheden niet opgehaald: ${(e as Error).message.split("\n")[0]}`);
+    return null;
+  }
+}
+
 // ---------- Hoofdprogramma ----------
 
 async function main() {
@@ -307,6 +337,8 @@ async function main() {
     // Wegen: weinig vereenvoudigen, want de 50-meterregel heeft nauwkeurigheid nodig.
     schrijf(`${dir}/provinciale-wegen.geojson`, rond(turf.simplify(turf.featureCollection(prvWegen), { tolerance: 0.00002 }), 6));
     schrijf(`${dir}/rijkswegen.geojson`, rond(turf.simplify(turf.featureCollection(rijkWegen), { tolerance: 0.0001 }), 5));
+    const snel = await snelheden(cfg);
+    if (snel) schrijf(`${dir}/snelheden.geojson`, rond(turf.simplify(snel as any, { tolerance: 0.00005 }), 6));
     schrijf(`${dir}/meta.json`, {
       provincie: cfg.slug,
       opgehaald: new Date().toISOString(),
@@ -319,6 +351,7 @@ async function main() {
         wegen: "Nationaal Wegenbestand (NWB), Rijkswaterstaat, via PDOK",
         grenzen: "Bestuurlijke gebieden, Kadaster, via PDOK",
         ongevallen: "Bestand geRegistreerde Ongevallen Nederland (BRON), Rijkswaterstaat",
+        snelheden: cfg.snelheden?.bron ?? null,
       },
     });
   }

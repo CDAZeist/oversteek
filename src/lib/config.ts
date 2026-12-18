@@ -11,7 +11,7 @@ export type ProvincieConfig = {
   actief: boolean;
   intro: string;
   mailtool: { lapostaLijstId: string | null; tag: string };
-  snelheden: string | null;
+  snelheden: { wfs: string; typeName: string; bron: string } | null;
   kandidaten: Kandidaat[];
   contactpersonen: Record<string, Contactpersoon>;
 };

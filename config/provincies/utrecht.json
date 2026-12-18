@@ -8,7 +8,11 @@
     "lapostaLijstId": null,
     "tag": "oversteek-utrecht"
   },
-  "snelheden": null,
+  "snelheden": {
+    "wfs": "https://services.geodata-utrecht.nl/geoserver/v01_1_mobiliteit/wfs",
+    "typeName": "v01_1_mobiliteit:Regimesnelheden",
+    "bron": "Regimesnelheden 2024, Provincie Utrecht (publiek domein)"
+  },
   "kandidaten": [],
   "contactpersonen": {}
 }
