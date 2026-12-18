@@ -65,7 +65,7 @@ a { color: inherit; }
 .knop[disabled] { opacity: .6; cursor: wait; }
 .kies { display: grid; gap: 1.5rem; margin-top: 1rem; }
 @media (min-width: 48rem) { .kies { grid-template-columns: 1fr 1fr; align-items: start; } }
-.nl-kaart { width: 100%; aspect-ratio: 4 / 5; max-height: 60vh; }
+.nl-kaart { width: 100%; height: min(45vh, 420px); }
 .provincies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
 .provknop { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: .6rem .9rem; border-radius: 8px; background: var(--zand); text-decoration: none; font-weight: 600; }
 .provknop--actief { background: var(--groen); }
@@ -78,7 +78,7 @@ a { color: inherit; }
   font: inherit; color: inherit; padding: .75rem; border: 2px solid #8a8fa6; border-radius: 6px; min-height: 48px; width: 100%;
 }
 .veld textarea { min-height: 8rem; }
-.veld fieldset { border: 0; padding: 0; margin: 0; }
+fieldset.veld { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
 .vink { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding: .3rem 0; }
 .vink input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; }
 .hint { font-size: .9rem; color: #5b6078; }
@@ -91,3 +91,4 @@ a { color: inherit; }
 .foto-volgt { width: 6rem; height: 6rem; border-radius: 50%; background: #d9d3ca; display: grid; place-items: center; font-size: .75rem; text-align: center; }
 .deel { display: grid; gap: .75rem; max-width: 24rem; }
 .knop--whatsapp { background: #25d366; color: #0b3d1e; }
+.kaart--laden { display: grid; place-items: center; }

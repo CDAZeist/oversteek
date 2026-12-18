@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { vind } from "@/lib/nominaties";
 import { provincie, provincieMeta } from "@/lib/config";
@@ -32,7 +33,7 @@ export default async function Bedankt({ searchParams }: { searchParams: Promise<
       <p>Hoe meer steun, hoe groter de kans dat deze oversteek wint. Deel het met je buren, de school of de sportclub.</p>
       <DeelKnoppen tekst={tekst} link={link} />
       {n && provincie(n.provincie) && (
-        <p><a href={`/${n.provincie}/${n.gemeente}`}>Terug naar {gemeenteNaam}</a></p>
+        <p><Link href={`/${n.provincie}/${n.gemeente}`}>Terug naar {gemeenteNaam}</Link></p>
       )}
     </div>
   );

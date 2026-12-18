@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { WIE } from "@/lib/nominaties";
 
 type Props =
@@ -81,7 +82,7 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
         <button className="knop" disabled={bezig}>{soort === "nominatie" ? "Nomineer deze oversteek" : "Steun deze oversteek"}</button>
       </p>
       <p className="hint">
-        Lees in onze <a href="/privacy">privacyverklaring</a> wat wij met je gegevens doen.
+        Lees in onze <Link href="/privacy">privacyverklaring</Link> wat wij met je gegevens doen.
       </p>
     </form>
   );

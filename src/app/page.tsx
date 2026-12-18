@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { provincies } from "@/lib/config";
 import { fase, periode } from "@/lib/fase";
-import NederlandKaart from "@/components/NederlandKaart";
+import { NederlandKaart } from "@/components/Kaarten";
 import LocatieKnop from "@/components/LocatieKnop";
 
 export default function Home() {

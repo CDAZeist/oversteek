@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { provincie, provincieMeta, provincies } from "@/lib/config";
 import { nominatiesVan } from "@/lib/nominaties";
-import ProvincieKaart from "@/components/ProvincieKaart";
+import { ProvincieKaart } from "@/components/Kaarten";
 import AanmeldFormulier from "@/components/AanmeldFormulier";
 import GemeenteKiezer from "@/components/GemeenteKiezer";
 

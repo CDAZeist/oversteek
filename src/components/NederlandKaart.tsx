@@ -21,6 +21,8 @@ export default function NederlandKaart({ provincies }: { provincies: P[] }) {
       attributionControl: false,
     });
     map.on("load", () => {
+      map.resize();
+      map.fitBounds([3.3, 50.72, 7.25, 53.56], { padding: 10, duration: 0 });
       map.addSource("nl", { type: "geojson", data: "/data/nederland.geojson", promoteId: "slug" });
       map.addLayer({
         id: "vlak",

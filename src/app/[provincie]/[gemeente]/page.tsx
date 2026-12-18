@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { provincie, provincieMeta } from "@/lib/config";
 import { nominatiesVan } from "@/lib/nominaties";
 import { fase, periode } from "@/lib/fase";
-import Nomineren from "@/components/Nomineren";
+import { Nomineren } from "@/components/Kaarten";
 
 export const dynamic = "force-dynamic";
 

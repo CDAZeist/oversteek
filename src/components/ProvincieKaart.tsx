@@ -13,6 +13,7 @@ export default function ProvincieKaart({ provincie }: { provincie: string }) {
     const map = new maplibregl.Map({ container: el.current, style: achtergrond(), center: [5.2, 52.08], zoom: 8.5, cooperativeGestures: true });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", async () => {
+      map.resize();
       const d = `/data/${provincie}`;
       map.addSource("gemeenten", { type: "geojson", data: `${d}/gemeenten.geojson`, promoteId: "slug" });
       map.addSource("wegen", { type: "geojson", data: `${d}/wegen-overzicht.geojson` });

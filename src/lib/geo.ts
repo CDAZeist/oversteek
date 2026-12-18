@@ -10,7 +10,7 @@ export type GemeenteData = {
 };
 
 export type PinUitslag =
-  | { ok: true; weg: string | null; straat: string | null; wvk: number; ongevallen: number; afstand: number }
+  | { ok: true; weg: string | null; straat: string | null; wvk: number; ongevallen: number; afstand: number; snelheid: number | null }
   | { ok: false; reden: "buiten-gemeente" | "rijksweg" | "geen-provinciale-weg"; weg?: string | null; afstand?: number };
 
 function dichtsteBij(pt: Feature<Point>, fc: FeatureCollection<LineString | MultiLineString>) {
@@ -33,7 +33,10 @@ export function controleerPin(lngLat: [number, number], data: GemeenteData): Pin
   const prov = dichtsteBij(pt, data.wegen);
   if (prov && prov.m <= campagne.maxAfstandTotWegMeter) {
     const p = prov.f.properties ?? {};
-    return { ok: true, weg: p.weg ?? null, straat: p.straat ?? null, wvk: p.wvk, ongevallen: p.ongevallen ?? 0, afstand: Math.round(prov.m) };
+    // Snelheid: dichtstbijzijnde snelheidsvak binnen 50 meter, als de provincie die data heeft.
+    const snel = data.snelheden ? dichtsteBij(pt, data.snelheden as FeatureCollection<LineString | MultiLineString>) : null;
+    const snelheid = snel && snel.m <= campagne.maxAfstandTotWegMeter ? Number(snel.f.properties?.REGIMESNELHEID ?? snel.f.properties?.snelheid) || null : null;
+    return { ok: true, weg: p.weg ?? null, straat: p.straat ?? null, wvk: p.wvk, ongevallen: p.ongevallen ?? 0, afstand: Math.round(prov.m), snelheid };
   }
   const rijk = dichtsteBij(pt, data.rijkswegen);
   if (rijk && rijk.m <= campagne.maxAfstandTotWegMeter) return { ok: false, reden: "rijksweg", weg: rijk.f.properties?.weg ?? null };

@@ -58,8 +58,11 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
     if (!el.current) return;
     const map = new maplibregl.Map({ container: el.current, style: achtergrond(), center: [5.2, 52.08], zoom: 11, cooperativeGestures: true });
     kaart.current = map;
+    // Alleen voor geautomatiseerde tests: ?test=1 maakt de kaart bereikbaar.
+    if (new URLSearchParams(location.search).has("test")) (window as unknown as { __kaart: maplibregl.Map }).__kaart = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", async () => {
+      map.resize();
       const d: GemeenteData = await (await fetch(`/data/${provincie}/gemeente/${gemeente}.json`)).json();
       data.current = d;
       // Buiten de gemeente iets donkerder, zodat de gemeente opvalt.
@@ -169,6 +172,7 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
               <p>
                 Op dit stuk weg zijn sinds {campagne.ongevallenVanafJaar} {stap.uitslag.ongevallen}{" "}
                 {stap.uitslag.ongevallen === 1 ? "geregistreerd ongeval" : "geregistreerde ongevallen"}.
+                {stap.uitslag.snelheid ? ` Je mag hier ${stap.uitslag.snelheid} km per uur.` : ""}
               </p>
             </div>
             <NominatieFormulier
