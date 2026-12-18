@@ -48,8 +48,8 @@ a { color: inherit; }
 .knop::after { content: "→"; }
 .knop:hover { background: var(--blauw); color: var(--wit); }
 
-.vlak { background: var(--zand); padding: var(--ruimte) 0; }
-.sectie { padding: var(--ruimte) 0; }
+.vlak { background: var(--zand); padding-block: var(--ruimte); }
+.sectie { padding-block: var(--ruimte); }
 
 .kaart { width: 100%; height: min(70vh, 560px); border-radius: 8px; overflow: hidden; background: var(--zand); }
 .legenda { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; margin: .75rem 0 0; padding: 0; list-style: none; }
