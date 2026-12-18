@@ -1,12 +1,13 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { Pijl } from "./Iconen";
 
 export default function GemeenteKiezer({ provincie, gemeenten }: { provincie: string; gemeenten: { naam: string; slug: string }[] }) {
   const router = useRouter();
   return (
     <form
       className="veld"
-      style={{ maxWidth: "26rem" }}
+      style={{ maxWidth: "30rem" }}
       onSubmit={(e) => {
         e.preventDefault();
         const v = new FormData(e.currentTarget).get("gemeente");
@@ -14,13 +15,15 @@ export default function GemeenteKiezer({ provincie, gemeenten }: { provincie: st
       }}
     >
       <label htmlFor="gemeente">Kies jouw gemeente</label>
-      <select id="gemeente" name="gemeente" defaultValue="" onChange={(e) => e.target.value && router.push(`/${provincie}/${e.target.value}`)}>
-        <option value="" disabled>Kies een gemeente</option>
-        {gemeenten.map((g) => (
-          <option key={g.slug} value={g.slug}>{g.naam}</option>
-        ))}
-      </select>
-      <noscript><button className="knop">Ga verder</button></noscript>
+      <div className="zoekrij">
+        <select id="gemeente" name="gemeente" defaultValue="">
+          <option value="" disabled>Kies een gemeente</option>
+          {gemeenten.map((g) => (
+            <option key={g.slug} value={g.slug}>{g.naam}</option>
+          ))}
+        </select>
+        <button className="knop" aria-label="Ga naar de gemeente"><Pijl /></button>
+      </div>
     </form>
   );
 }

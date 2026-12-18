@@ -5,6 +5,9 @@ import { nominatiesVan } from "@/lib/nominaties";
 import { ProvincieKaart } from "@/components/Kaarten";
 import AanmeldFormulier from "@/components/AanmeldFormulier";
 import GemeenteKiezer from "@/components/GemeenteKiezer";
+import Stapel, { Punt } from "@/components/Stapel";
+import Kandidaat from "@/components/Kandidaat";
+import { Terug } from "@/components/Iconen";
 
 export const dynamic = "force-dynamic";
 
@@ -24,14 +27,15 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
 
   if (!cfg.actief) {
     return (
-      <div className="wrap sectie">
+      <section className="wrap sectie smal">
+        <Stapel regels={["Provincie", cfg.naam]} />
         <h1>
-          {cfg.naam} doet binnenkort mee<span className="punt" aria-hidden="true">.</span>
+          Jouw provincie doet binnenkort mee<Punt />
         </h1>
-        <p className="lead">Wij starten de actie eerst in andere provincies. Wil je bericht als {cfg.naam} meedoet? Laat dan je e-mailadres achter.</p>
+        <p className="lead">Wij starten de actie eerst in Utrecht. Wil je bericht als {cfg.naam} meedoet? Laat dan je e-mailadres achter.</p>
         <AanmeldFormulier provincie={slug} />
-        <p><Link href="/">Kies een andere provincie</Link></p>
-      </div>
+        <p><Link href="/#kies"><Terug className="inline" /> Kies een andere provincie</Link></p>
+      </section>
     );
   }
 
@@ -42,36 +46,41 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
 
   return (
     <>
-      <section className="vlak">
-        <div className="wrap">
-          <h1>
-            De gevaarlijkste oversteek van {cfg.naam}<span className="punt" aria-hidden="true">.</span>
-          </h1>
-          <p className="lead">{cfg.intro}</p>
-          {meta && <GemeenteKiezer provincie={slug} gemeenten={meta.gemeenten} />}
+      <section className="held">
+        <div className="wrap held__in" style={{ gridTemplateColumns: "1fr" }}>
+          <div>
+            <Stapel regels={["De gevaarlijkste oversteek", `van ${cfg.naam}`]} />
+            <h1>
+              Waar is het hier gevaarlijk<span className="punt" aria-hidden="true">?</span>
+            </h1>
+            <p className="lead">{cfg.intro}</p>
+            {meta && <GemeenteKiezer provincie={slug} gemeenten={meta.gemeenten} />}
+          </div>
         </div>
       </section>
-      <section className="wrap sectie">
+
+      <section className="wrap" aria-label="Kaart">
         {meta ? <ProvincieKaart provincie={slug} /> : <p>Nog geen kaartdata. Draai: npm run data -- {slug}</p>}
       </section>
+
       <section className="wrap sectie">
         <h2>
-          Top 3 per gemeente<span className="punt" aria-hidden="true">.</span>
+          Top 3 per gemeente<Punt />
         </h2>
         {perGemeente.size === 0 ? (
-          <p>Er zijn nog geen nominaties. Kies je gemeente en nomineer als eerste.</p>
+          <p className="lead">Er zijn nog geen nominaties. Kies je gemeente en nomineer als eerste.</p>
         ) : (
-          <div className="lijst">
+          <div className="top3">
             {meta?.gemeenten
               .filter((g) => perGemeente.has(g.slug))
               .map((g) => (
-                <div key={g.slug} className="nominatie">
-                  <h3><Link href={`/${slug}/${g.slug}`}>{g.naam}</Link></h3>
+                <div key={g.slug} className="top3__gemeente">
+                  <h3><Link href={`/${slug}/${g.slug}`}>{g.naam}<Punt /></Link></h3>
                   <ol>
                     {perGemeente.get(g.slug)!.slice(0, 3).map((n) => (
                       <li key={n.id}>
-                        {n.weg ?? "Provinciale weg"}
-                        {n.straat ? `, ${n.straat}` : ""}: {n.steun} {n.steun === 1 ? "steun" : "keer steun"}
+                        {n.weg ?? n.straat ?? "Provinciale weg"}
+                        {n.weg && n.straat ? `, ${n.straat}` : ""}: <strong>{n.steun}</strong> steun
                       </li>
                     ))}
                   </ol>
@@ -80,25 +89,22 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
           </div>
         )}
       </section>
-      <section className="wrap sectie">
-        <h2>
-          Onze kandidaten<span className="punt" aria-hidden="true">.</span>
-        </h2>
-        {cfg.kandidaten.length === 0 ? (
-          <p>De kandidaten volgen binnenkort.</p>
-        ) : (
-          <ul className="lijst">
-            {cfg.kandidaten.map((k) => (
-              <li key={k.naam} className="kandidaat">
-                {k.foto ? <img src={k.foto} alt={`Foto van ${k.naam}`} width={96} height={96} style={{ borderRadius: "50%", objectFit: "cover" }} /> : <div className="foto-volgt">Foto volgt</div>}
-                <div>
-                  <strong>{k.naam}</strong>
-                  {k.quote && <p>&ldquo;{k.quote}&rdquo;</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+
+      <section className="vlak sectie">
+        <div className="wrap">
+          <h2>
+            Onze kandidaten<Punt />
+          </h2>
+          {cfg.kandidaten.length === 0 ? (
+            <Kandidaat plaats={cfg.naam} />
+          ) : (
+            <ul className="lijst">
+              {cfg.kandidaten.map((k) => (
+                <li key={k.naam}><Kandidaat kandidaat={k} plaats={cfg.naam} /></li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
     </>
   );

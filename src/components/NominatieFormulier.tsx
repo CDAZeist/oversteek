@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { WIE } from "@/lib/nominaties";
+import { Pijl } from "./Iconen";
 
 type Props =
   | { soort: "nominatie"; extra: { provincie: string; gemeente: string; lngLat: [number, number] }; onKlaar: (id: string) => void }
@@ -37,19 +38,22 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
           <div className="veld">
             <label htmlFor="waarom">Waarom is het hier gevaarlijk?</label>
             <textarea id="waarom" name="waarom" required maxLength={500} aria-describedby="waarom-hint" onChange={(e) => setTekens(e.target.value.length)} />
-            <span id="waarom-hint" className="hint">Nog {500 - tekens} tekens.</span>
+            <span id="waarom-hint" className="hint teken">Nog {500 - tekens} tekens</span>
           </div>
           <fieldset className="veld">
             <legend>Wie heeft er last van?</legend>
-            {WIE.map((w) => (
-              <label key={w.id} className="vink">
-                <input type="checkbox" name="wie" value={w.id} />
-                {w.label}
-              </label>
-            ))}
+            <span className="hint">Kies er een of meer.</span>
+            <div className="vinkjes">
+              {WIE.map((w) => (
+                <label key={w.id} className="vinkpil">
+                  <input type="checkbox" name="wie" value={w.id} />
+                  <span>{w.label}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
           <div className="veld">
-            <label htmlFor="foto">Foto van de plek (mag je overslaan)</label>
+            <label htmlFor="foto">Foto van de plek <span className="hint">(mag je overslaan)</span></label>
             <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/heic,image/webp" />
             <span className="hint">Maximaal 10 MB. Wij halen de locatie- en toestelgegevens uit de foto.</span>
           </div>
@@ -58,7 +62,7 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
       <div className="veld">
         <label htmlFor="naam">Naam</label>
         <input id="naam" name="naam" type="text" autoComplete="name" required />
-        <span className="hint">Wij tonen je naam niet op de site.</span>
+        <span className="hint">Wij tonen je naam nergens op de site.</span>
       </div>
       <div className="veld">
         <label htmlFor="email">E-mailadres</label>
@@ -79,7 +83,9 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
       </div>
       {fout && <p className="melding" role="alert">{fout}</p>}
       <p>
-        <button className="knop" disabled={bezig}>{soort === "nominatie" ? "Nomineer deze oversteek" : "Steun deze oversteek"}</button>
+        <button className="knop knop--blok" disabled={bezig}>
+          {soort === "nominatie" ? "Nomineer deze oversteek" : "Steun deze oversteek"} <Pijl />
+        </button>
       </p>
       <p className="hint">
         Lees in onze <Link href="/privacy">privacyverklaring</Link> wat wij met je gegevens doen.

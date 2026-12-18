@@ -66,8 +66,8 @@ export default function ProvincieKaart({ provincie }: { provincie: string }) {
     <>
       <div ref={el} className="kaart" role="img" aria-label="Kaart van de provincie met de provinciale wegen in groen. Kies je gemeente in de keuzelijst." />
       <ul className="legenda" aria-hidden="true">
-        <li><span style={{ background: "#2cc84d", outline: "1px solid #3c415d" }} />Provinciale weg</li>
-        <li><span style={{ background: "#3c415d", height: 1 }} />Gemeentegrens</li>
+        <li><i className="weg" />Provinciale weg</li>
+        <li><i className="grens" />Gemeentegrens</li>
       </ul>
       <p className="hint">Tik op een gemeente om daar een oversteek te nomineren.</p>
     </>

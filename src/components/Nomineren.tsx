@@ -6,6 +6,7 @@ import { achtergrond, passend } from "@/lib/kaart";
 import { afstandMeter, controleerPin, UITLEG, type GemeenteData, type PinUitslag } from "@/lib/geo";
 import campagne from "../../config/campagne.json";
 import NominatieFormulier from "./NominatieFormulier";
+import { Pijl, Zoek } from "./Iconen";
 
 export type ZichtbareNominatie = {
   id: string;
@@ -126,8 +127,8 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
         aria-label={`Kaart van ${gemeenteNaam}. Provinciale wegen zijn groen. Tik op een weg om een oversteek te kiezen, of zoek hierboven een adres.`}
       />
       <ul className="legenda" aria-hidden="true">
-        <li><span style={{ background: "#2cc84d", outline: "1px solid #3c415d" }} />Provinciale weg, doet mee</li>
-        <li><span style={{ background: "#ff8f1f", height: 10, width: 10, borderRadius: "50%" }} />Al genomineerd</li>
+        <li><i className="weg" />Provinciale weg, doet mee</li>
+        <li><i className="pin" />Al genomineerd</li>
       </ul>
 
       <div ref={melding} aria-live="polite">
@@ -146,16 +147,16 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
             <p>Hier vlakbij heeft iemand al een oversteek genomineerd. Steun die, dan telt jouw stem mee.</p>
             <ul className="lijst">
               {stap.kandidaten.map((n) => (
-                <li key={n.id} className="nominatie">
-                  <h3>{n.weg ?? "Provinciale weg"}{n.straat ? `, ${n.straat}` : ""}</h3>
+                <li key={n.id} className="nominatie" style={{ background: "#fff", gridTemplateColumns: "1fr" }}>
+                  <h3>{n.weg ?? n.straat ?? "Provinciale weg"}{n.weg && n.straat ? `, ${n.straat}` : ""}</h3>
                   <p>{n.waarom}</p>
-                  <p className="klein">{n.steun} {n.steun === 1 ? "steun" : "keer steun"}</p>
-                  <button className="knop" onClick={() => setStap({ soort: "steun", nominatie: n })}>Ja, deze steun ik</button>
+                  <p className="steun"><b>{n.steun}</b> steun</p>
+                  <button className="knop" onClick={() => setStap({ soort: "steun", nominatie: n })}>Ja, deze steun ik <Pijl /></button>
                 </li>
               ))}
             </ul>
             <p>
-              <button className="knop knop--licht" onClick={() => setStap({ soort: "nieuw", pin: stap.pin, uitslag: stap.uitslag })}>
+              <button className="knop knop--rand" onClick={() => setStap({ soort: "nieuw", pin: stap.pin, uitslag: stap.uitslag })}>
                 Nee, ik bedoel een andere plek
               </button>
             </p>
@@ -166,8 +167,8 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
           <>
             <div className="melding melding--ok">
               <strong>
-                Goed gekozen: {stap.uitslag.weg ?? "provinciale weg"}
-                {stap.uitslag.straat ? `, ${stap.uitslag.straat}` : ""}.
+                Goed gekozen: {stap.uitslag.weg ?? stap.uitslag.straat ?? "provinciale weg"}
+                {stap.uitslag.weg && stap.uitslag.straat ? `, ${stap.uitslag.straat}` : ""}.
               </strong>
               <p>
                 Op dit stuk weg zijn sinds {campagne.ongevallenVanafJaar} {stap.uitslag.ongevallen}{" "}
@@ -186,7 +187,7 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
         {stap.soort === "steun" && (
           <>
             <div className="melding melding--ok">
-              <strong>Je steunt: {stap.nominatie.weg ?? "provinciale weg"}{stap.nominatie.straat ? `, ${stap.nominatie.straat}` : ""}.</strong>
+              <strong>Je steunt: {stap.nominatie.weg ?? stap.nominatie.straat ?? "provinciale weg"}{stap.nominatie.weg && stap.nominatie.straat ? `, ${stap.nominatie.straat}` : ""}.</strong>
               <p>Vul je gegevens in. Na de klik in de bevestigingsmail telt je steun.</p>
             </div>
             <NominatieFormulier soort="steun" extra={{ nominatie: stap.nominatie.id }} onKlaar={(id) => router.push(`/bedankt?id=${id}&steun=1`)} />
@@ -218,18 +219,18 @@ function AdresZoeker({ gemeenteNaam, onKies, disabled }: { gemeenteNaam: string;
   }
 
   return (
-    <form onSubmit={zoek} className="veld" role="search">
+    <form onSubmit={zoek} className="veld" role="search" style={{ maxWidth: "40rem" }}>
       <label htmlFor="adres">Zoek een straat of adres in {gemeenteNaam}</label>
-      <div style={{ display: "flex", gap: ".5rem" }}>
-        <input id="adres" type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Bijvoorbeeld: Hoenkoopse Buurtweg" />
-        <button className="knop knop--licht" disabled={disabled}>Zoek</button>
+      <div className="zoekrij">
+        <input id="adres" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Bijvoorbeeld: Hoenkoopse Buurtweg" />
+        <button className="knop" disabled={disabled} aria-label="Zoek"><Zoek /></button>
       </div>
       {leeg && <p className="hint" role="status">Niets gevonden. Probeer een andere straatnaam.</p>}
       {res.length > 0 && (
         <ul className="lijst" aria-label="Zoekresultaten">
           {res.map((r) => (
             <li key={r.id}>
-              <button type="button" className="provknop" style={{ width: "100%", textAlign: "left", border: 0 }} onClick={() => { onKies(r.ll); setRes([]); }}>
+              <button type="button" className="chip" style={{ width: "100%", textAlign: "left", font: "inherit", fontWeight: 600, cursor: "pointer" }} onClick={() => { onKies(r.ll); setRes([]); }}>
                 {r.label}
               </button>
             </li>

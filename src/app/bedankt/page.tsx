@@ -3,6 +3,8 @@ import { headers } from "next/headers";
 import { vind } from "@/lib/nominaties";
 import { provincie, provincieMeta } from "@/lib/config";
 import DeelKnoppen from "@/components/DeelKnoppen";
+import { Punt } from "@/components/Stapel";
+import { Vink } from "@/components/Iconen";
 
 export const dynamic = "force-dynamic";
 
@@ -19,22 +21,23 @@ export default async function Bedankt({ searchParams }: { searchParams: Promise<
     : "Nomineer de gevaarlijkste oversteek in jouw gemeente.";
 
   return (
-    <div className="wrap sectie">
+    <section className="wrap sectie smal">
+      <div className="vink-groot" aria-hidden="true"><Vink className="groot" /></div>
       <h1>
-        Bijna klaar<span className="punt" aria-hidden="true">.</span>
+        Bijna klaar<Punt />
       </h1>
       <div className="melding">
-        <strong>Kijk in je mail.</strong>
-        <p>Wij stuurden je een mail met een link. Klik op die link. Pas dan telt je {sp.steun ? "steun" : "nominatie"}.</p>
+        <strong>Kijk nu in je mail.</strong>
+        <p>Wij stuurden je een mail met een link. Klik op die link. Pas dan telt je {sp.steun ? "steun" : "nominatie"}. Geen mail gezien? Kijk ook bij ongewenste mail.</p>
       </div>
       <h2>
-        Vraag anderen om steun<span className="punt" aria-hidden="true">.</span>
+        Vraag anderen om steun<Punt />
       </h2>
-      <p>Hoe meer steun, hoe groter de kans dat deze oversteek wint. Deel het met je buren, de school of de sportclub.</p>
+      <p className="lead">Hoe meer steun, hoe groter de kans dat deze oversteek wint. Deel hem met je buren, de school of de sportclub.</p>
       <DeelKnoppen tekst={tekst} link={link} />
       {n && provincie(n.provincie) && (
-        <p><Link href={`/${n.provincie}/${n.gemeente}`}>Terug naar {gemeenteNaam}</Link></p>
+        <p style={{ marginTop: "2rem" }}><Link href={`/${n.provincie}/${n.gemeente}`}>Terug naar {gemeenteNaam}</Link></p>
       )}
-    </div>
+    </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Locatie } from "./Iconen";
 
 export default function LocatieKnop() {
   const router = useRouter();
@@ -8,10 +9,7 @@ export default function LocatieKnop() {
   const [bezig, setBezig] = useState(false);
 
   function zoek() {
-    if (!navigator.geolocation) {
-      setMelding("Je browser kan je locatie niet doorgeven. Kies je provincie in de lijst.");
-      return;
-    }
+    if (!navigator.geolocation) return setMelding("Je browser kan je locatie niet doorgeven. Kies je provincie hieronder.");
     setBezig(true);
     setMelding("We zoeken je locatie.");
     navigator.geolocation.getCurrentPosition(
@@ -25,7 +23,7 @@ export default function LocatieKnop() {
       },
       () => {
         setBezig(false);
-        setMelding("We konden je locatie niet ophalen. Kies je provincie in de lijst.");
+        setMelding("We konden je locatie niet ophalen. Kies je provincie hieronder.");
       },
       { enableHighAccuracy: false, timeout: 10000 },
     );
@@ -33,10 +31,10 @@ export default function LocatieKnop() {
 
   return (
     <div>
-      <button type="button" className="knop knop--licht" onClick={zoek} disabled={bezig}>
-        Gebruik mijn locatie
+      <button type="button" className="knop knop--rand" onClick={zoek} disabled={bezig}>
+        <Locatie /> Gebruik mijn locatie
       </button>
-      <p role="status" aria-live="polite" className="klein">{melding}</p>
+      <p role="status" aria-live="polite" className="hint" style={{ marginTop: ".5rem" }}>{melding}</p>
     </div>
   );
 }

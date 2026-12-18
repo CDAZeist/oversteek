@@ -12,6 +12,7 @@
     "postdata": "tsx scripts/data/per-gemeente.ts"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/montserrat": "^5.3.0",
     "@turf/turf": "^7.5.1",
     "@types/geojson": "^7946.0.16",

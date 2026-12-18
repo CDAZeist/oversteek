@@ -6,6 +6,8 @@ import { provincie, provincieMeta } from "@/lib/config";
 import { nominatiesVan } from "@/lib/nominaties";
 import { fase, periode } from "@/lib/fase";
 import { Nomineren } from "@/components/Kaarten";
+import Stapel, { Punt } from "@/components/Stapel";
+import Kandidaat from "@/components/Kandidaat";
 
 export const dynamic = "force-dynamic";
 
@@ -34,19 +36,34 @@ export default async function GemeentePagina({ params }: Params) {
 
   return (
     <>
-      <section className="vlak">
-        <div className="wrap">
-          <p className="klein"><Link href={`/${prov}`}>{cfg.naam}</Link></p>
-          <h1>
-            De gevaarlijkste oversteek van {naam}<span className="punt" aria-hidden="true">.</span>
-          </h1>
-          {f === "open" && <p className="lead">Tik op de kaart op de plek waar oversteken gevaarlijk is. Alleen de groene wegen doen mee: dat zijn de provinciale wegen.</p>}
-          {f === "voor" && <p className="lead">Nomineren kan van {periode} 2027. Bekijk alvast de provinciale wegen in {naam}.</p>}
-          {f !== "open" && f !== "voor" && <p className="lead">Nomineren is gesloten. Hieronder zie je de uitslag.</p>}
+      <section className="held">
+        <div className="wrap held__in" style={{ gridTemplateColumns: "1fr", paddingBottom: "1.5rem" }}>
+          <div>
+            <p className="klein"><Link href={`/${prov}`}>{cfg.naam}</Link></p>
+            <Stapel regels={["De gevaarlijkste oversteek", `van ${naam}`]} />
+            {f === "open" && (
+              <>
+                <h1>Tik de plek aan<Punt /></h1>
+                <p className="lead">Zoek de oversteek op de kaart en tik erop. Alleen de groene wegen doen mee. Dat zijn de provinciale wegen.</p>
+              </>
+            )}
+            {f === "voor" && (
+              <>
+                <h1>Bijna open<Punt /></h1>
+                <p className="lead">Nomineren kan van {periode} 2027. Bekijk alvast de provinciale wegen in {naam}.</p>
+              </>
+            )}
+            {f !== "open" && f !== "voor" && (
+              <>
+                <h1>De uitslag<Punt /></h1>
+                <p className="lead">Nomineren is gesloten. Hieronder zie je welke oversteek de meeste steun kreeg.</p>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="wrap sectie">
+      <section className="wrap">
         <Nomineren
           provincie={prov}
           gemeente={slug}
@@ -58,22 +75,22 @@ export default async function GemeentePagina({ params }: Params) {
 
       <section className="wrap sectie">
         <h2>
-          Nominaties in {naam}<span className="punt" aria-hidden="true">.</span>
+          Nominaties in {naam}<Punt />
         </h2>
         {nominaties.length === 0 ? (
-          <p>Er zijn nog geen nominaties in {naam}. Wees de eerste.</p>
+          <p className="lead">Er zijn nog geen nominaties in {naam}. Wees de eerste.</p>
         ) : (
           <ol className="lijst">
             {nominaties.map((n, i) => (
-              <li key={n.id} className="nominatie" id={`n-${n.id}`}>
+              <li key={n.id} className={`nominatie${i === 0 ? " nominatie--1" : ""}`} id={`n-${n.id}`}>
+                <span className="nominatie__nr" aria-hidden="true">{i + 1}</span>
                 <h3>
-                  {i + 1}. {n.weg ?? "Provinciale weg"}
-                  {n.straat ? `, ${n.straat}` : ""}
+                  {n.weg ?? n.straat ?? "Provinciale weg"}
+                  {n.weg && n.straat ? `, ${n.straat}` : ""}
                 </h3>
                 <p>{n.waarom}</p>
-                <p className="klein">
-                  <span className="teller">{n.steun}</span> {n.steun === 1 ? "steun" : "keer steun"}
-                  {n.woonplaats ? ` · genomineerd door iemand uit ${n.woonplaats}` : ""}
+                <p className="steun">
+                  <b>{n.steun}</b> steun{n.woonplaats ? ` · ingestuurd door iemand uit ${n.woonplaats}` : ""}
                 </p>
               </li>
             ))}
@@ -81,29 +98,13 @@ export default async function GemeentePagina({ params }: Params) {
         )}
       </section>
 
-      <section className="wrap sectie">
-        <h2>
-          Onze kandidaat<span className="punt" aria-hidden="true">.</span>
-        </h2>
-        {kandidaat ? (
-          <div className="kandidaat">
-            {kandidaat.foto ? (
-              <img src={kandidaat.foto} alt={`Foto van ${kandidaat.naam}`} width={96} height={96} style={{ borderRadius: "50%", objectFit: "cover" }} />
-            ) : (
-              <div className="foto-volgt">Foto volgt</div>
-            )}
-            <div>
-              <strong>{kandidaat.naam}</strong>
-              {kandidaat.quote && <p>&ldquo;{kandidaat.quote}&rdquo;</p>}
-              <p className="klein">Staat bij de winnaar in de ochtendspits.</p>
-            </div>
-          </div>
-        ) : (
-          <div className="kandidaat">
-            <div className="foto-volgt">Foto volgt</div>
-            <p>Onze kandidaat voor {naam} maken wij binnenkort bekend. Die staat bij de winnaar in de ochtendspits.</p>
-          </div>
-        )}
+      <section className="vlak sectie">
+        <div className="wrap">
+          <h2>
+            Onze kandidaat<Punt />
+          </h2>
+          <Kandidaat kandidaat={kandidaat} plaats={naam} />
+        </div>
       </section>
     </>
   );
