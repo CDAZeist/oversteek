@@ -2,8 +2,12 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { Pijl, Vink } from "./Iconen";
 import { Punt } from "./Stapel";
+import { provincies } from "@/lib/config";
 
 export default function Footer() {
+  // Onze mensen: de provinciale kandidaten. Doet er meer dan één provincie mee, dan eerst een provincie kiezen.
+  const actief = provincies().filter((p) => p.actief);
+  const mensen = actief.length === 1 ? `/${actief[0].slug}#kandidaten` : "/#kies";
   return (
     <footer className="voet">
       <div className="voet__boog" aria-hidden="true">
@@ -33,7 +37,7 @@ export default function Footer() {
           <ul className="voet__groot">
             <li><Link href="/#kies">Nomineer<Punt /></Link></li>
             <li><Link href="/#zo-werkt-het">Zo werkt het<Punt /></Link></li>
-            <li><a href="https://www.cda.nl/mensen/">Onze mensen<Punt /></a></li>
+            <li><Link href={mensen}>Onze mensen<Punt /></Link></li>
             <li><a href="https://www.cda.nl/themas/">Onze oplossingen<Punt /></a></li>
           </ul>
           <ul className="voet__klein">
