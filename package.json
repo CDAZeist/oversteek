@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "data": "tsx scripts/data/ververs.ts"
+    "data": "tsx scripts/data/ververs.ts",
+    "data:gemeenten": "tsx scripts/data/per-gemeente.ts",
+    "postdata": "tsx scripts/data/per-gemeente.ts"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.0",

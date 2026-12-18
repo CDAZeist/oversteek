@@ -58,3 +58,36 @@ a { color: inherit; }
 .cijfers div { background: var(--zand); padding: 1rem; border-radius: 8px; }
 .cijfers strong { display: block; font-size: 1.8rem; font-weight: 800; }
 .klein { font-size: .875rem; }
+
+.lead { font-size: 1.15rem; max-width: 40rem; }
+.knop--licht { background: var(--wit); color: var(--blauw); border: 2px solid var(--blauw); }
+.knop--licht::after { content: none; }
+.knop[disabled] { opacity: .6; cursor: wait; }
+.kies { display: grid; gap: 1.5rem; margin-top: 1rem; }
+@media (min-width: 48rem) { .kies { grid-template-columns: 1fr 1fr; align-items: start; } }
+.nl-kaart { width: 100%; aspect-ratio: 4 / 5; max-height: 60vh; }
+.provincies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+.provknop { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: .6rem .9rem; border-radius: 8px; background: var(--zand); text-decoration: none; font-weight: 600; }
+.provknop--actief { background: var(--groen); }
+.provknop:hover { background: var(--blauw); color: var(--wit); }
+.melding { border-left: 6px solid var(--oranje); background: #fff4e8; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+.melding--ok { border-color: var(--groen); background: #eafaee; }
+.veld { display: grid; gap: .35rem; margin: 0 0 1.25rem; }
+.veld label, .veld legend { font-weight: 600; }
+.veld input[type=text], .veld input[type=email], .veld textarea, .veld select {
+  font: inherit; color: inherit; padding: .75rem; border: 2px solid #8a8fa6; border-radius: 6px; min-height: 48px; width: 100%;
+}
+.veld textarea { min-height: 8rem; }
+.veld fieldset { border: 0; padding: 0; margin: 0; }
+.vink { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding: .3rem 0; }
+.vink input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; }
+.hint { font-size: .9rem; color: #5b6078; }
+.verborgen { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lijst { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.nominatie { background: var(--zand); border-radius: 8px; padding: 1rem; }
+.nominatie h3 { font-size: 1.1rem; margin: 0 0 .25rem; }
+.teller { font-weight: 800; font-size: 1.3rem; }
+.kandidaat { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: center; background: var(--zand); border-radius: 8px; padding: 1rem; }
+.foto-volgt { width: 6rem; height: 6rem; border-radius: 50%; background: #d9d3ca; display: grid; place-items: center; font-size: .75rem; text-align: center; }
+.deel { display: grid; gap: .75rem; max-width: 24rem; }
+.knop--whatsapp { background: #25d366; color: #0b3d1e; }
