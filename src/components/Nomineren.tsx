@@ -6,6 +6,7 @@ import { achtergrond, passend } from "@/lib/kaart";
 import { afstandMeter, controleerPin, UITLEG, type GemeenteData, type PinUitslag } from "@/lib/geo";
 import campagne from "../../config/campagne.json";
 import NominatieFormulier from "./NominatieFormulier";
+import { plekLabel, type Plek } from "@/lib/nominaties";
 import { Pijl, Zoek } from "./Iconen";
 
 export type ZichtbareNominatie = {
@@ -16,6 +17,7 @@ export type ZichtbareNominatie = {
   steun: number;
   woonplaats: string | null;
   waarom: string;
+  soort: Plek;
 };
 
 type Props = { provincie: string; gemeente: string; gemeenteNaam: string; open: boolean; nominaties: ZichtbareNominatie[] };
@@ -124,11 +126,11 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
         ref={el}
         className="kaart"
         role="application"
-        aria-label={`Kaart van ${gemeenteNaam}. Provinciale wegen zijn groen. Tik op een weg om een oversteek te kiezen, of zoek hierboven een adres.`}
+        aria-label={`Kaart van ${gemeenteNaam}. Provinciale wegen zijn groen. Tik op een weg om een plek te kiezen, of zoek hierboven een adres.`}
       />
       <ul className="legenda" aria-hidden="true">
         <li><i className="weg" />Provinciale weg, doet mee</li>
-        <li><i className="pin" />Al genomineerd</li>
+        <li><i className="pin" />Al aangewezen</li>
       </ul>
 
       <div ref={melding} aria-live="polite">
@@ -144,10 +146,11 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
         {stap.soort === "bedoel-je" && (
           <div className="melding melding--ok">
             <strong>Bedoel je deze?</strong>
-            <p>Hier vlakbij heeft iemand al een oversteek genomineerd. Steun die, dan telt jouw stem mee.</p>
+            <p>Hier vlakbij heeft iemand al een plek aangewezen. Steun die, dan telt jouw stem mee.</p>
             <ul className="lijst">
               {stap.kandidaten.map((n) => (
                 <li key={n.id} className="nominatie" style={{ background: "#fff", gridTemplateColumns: "1fr" }}>
+                  <span className="plektag">{plekLabel(n.soort)}</span>
                   <h3>{n.weg ?? n.straat ?? "Provinciale weg"}{n.weg && n.straat ? `, ${n.straat}` : ""}</h3>
                   <p>{n.waarom}</p>
                   <p className="steun"><b>{n.steun}</b> steun</p>

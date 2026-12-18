@@ -213,7 +213,8 @@ fieldset.veld { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
 .held__in > div:first-child { position: relative; z-index: 1; }
 @media (min-width: 56rem) { .held__beeld { justify-self: end; } }
 @media (max-width: 30rem) {
-  .kop__naam { display: none; }
+  .kop__naam small { display: none; }
+  .kop__links { gap: .6rem; }
   .kop .knop--oranje span { display: inline; }
   .kop .knop--oranje { padding: .75rem 1.1rem; }
 }
@@ -235,3 +236,6 @@ fieldset.veld { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
 .kkaart__label { display: inline-block; background: var(--groen); color: var(--blauw-donker); font-family: var(--kop); font-weight: 900; font-size: .75rem; text-transform: uppercase; padding: .3rem .5rem; vertical-align: middle; }
 .kandidaat + .kandidaat { margin-top: 2.5rem; }
 .portret .leeg { background: var(--wit); }
+.plektag { display: block; width: fit-content; background: var(--blauw); color: var(--wit); font-family: var(--kop); font-weight: 900; font-size: .75rem; text-transform: uppercase; letter-spacing: .02em; padding: .3rem .55rem; margin-bottom: .4rem; }
+.kop__naam, .kop .knop { white-space: nowrap; }
+@media (max-width: 30rem) { .kop .knop { padding: .65rem 1rem; font-size: .9375rem; } .logo { width: 44px; height: 44px; } }

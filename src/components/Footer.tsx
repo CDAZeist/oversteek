@@ -35,7 +35,7 @@ export default function Footer() {
             </div>
           </div>
           <ul className="voet__groot">
-            <li><Link href="/#kies">Nomineer<Punt /></Link></li>
+            <li><Link href="/#kies">Wijs het aan<Punt /></Link></li>
             <li><Link href="/#zo-werkt-het">Zo werkt het<Punt /></Link></li>
             <li><Link href={mensen}>Onze kandidaten<Punt /></Link></li>
             <li><a href="https://www.cda.nl/themas/">Onze oplossingen<Punt /></a></li>

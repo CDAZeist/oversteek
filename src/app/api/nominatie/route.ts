@@ -3,7 +3,7 @@ import path from "node:path";
 import { provincie } from "@/lib/config";
 import { controleerPin, UITLEG, type GemeenteData } from "@/lib/geo";
 import { voegToe } from "@/lib/nominaties";
-import { leesPersoon, leesWie } from "@/lib/invoer";
+import { leesPersoon, leesPlek, leesWie } from "@/lib/invoer";
 import { teVaak } from "@/lib/rem";
 import { fase } from "@/lib/fase";
 
@@ -24,6 +24,8 @@ export async function POST(req: Request) {
   const pin = controleerPin(ll, data);
   if (!pin.ok) return Response.json({ fout: UITLEG[pin.reden] }, { status: 400 });
 
+  const soort = leesPlek(fd);
+  if (!soort) return Response.json({ fout: "Kies wat voor plek het is." }, { status: 400 });
   const waarom = String(fd.get("waarom") ?? "").trim();
   if (!waarom) return Response.json({ fout: "Schrijf kort waarom het hier gevaarlijk is." }, { status: 400 });
   if (waarom.length > 500) return Response.json({ fout: "Je uitleg is langer dan 500 tekens." }, { status: 400 });
@@ -39,6 +41,7 @@ export async function POST(req: Request) {
     weg: pin.weg,
     straat: pin.straat,
     wvk: pin.wvk,
+    soort,
     waarom,
     wie: leesWie(fd),
     woonplaats: data.gemeente.properties.naam,

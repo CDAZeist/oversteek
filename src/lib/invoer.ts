@@ -1,4 +1,4 @@
-import { WIE, type Wie } from "./nominaties";
+import { PLEKKEN, WIE, type Plek, type Wie } from "./nominaties";
 
 export type Persoon = { naam: string; email: string; postcode: string; uitslag: boolean };
 
@@ -13,6 +13,11 @@ export function leesPersoon(fd: FormData): Persoon | string {
   if (!EMAIL.test(email)) return "Vul een geldig e-mailadres in.";
   if (!POSTCODE.test(postcode)) return "Vul een geldige postcode in, bijvoorbeeld 3417 AB.";
   return { naam, email, postcode, uitslag: fd.get("uitslag") === "ja" };
+}
+
+export function leesPlek(fd: FormData): Plek | null {
+  const v = String(fd.get("soort") ?? "");
+  return PLEKKEN.some((p) => p.id === v) ? (v as Plek) : null;
 }
 
 export function leesWie(fd: FormData): Wie[] {

@@ -9,8 +9,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "De gevaarlijkste oversteek van jouw gemeente | CDA",
-  description: "Nomineer de gevaarlijkste oversteek op een provinciale weg in jouw gemeente.",
+  title: "Wijs het aan. Gevaarlijke plekken op de N-weg | CDA",
+  description: "Waar is het gevaarlijk op de provinciale weg in jouw gemeente? Wijs het aan. Een actie van het CDA.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

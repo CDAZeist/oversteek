@@ -3,10 +3,10 @@
   "naam": "Utrecht",
   "pdokCode": "PV26",
   "actief": true,
-  "intro": "In Utrecht liggen 39 provinciale wegen. Op veel plekken steken kinderen, fietsers en ouderen over terwijl het verkeer hard rijdt. Kies je gemeente en wijs de plek aan waar het gevaarlijk is.",
+  "intro": "In Utrecht liggen 39 provinciale wegen. Op veel plekken is het spannend: een oversteek zonder middeneiland, een kruising zonder overzicht, een bocht waar te hard wordt gereden. Kies je gemeente en wijs de plek aan.",
   "mailtool": {
     "lapostaLijstId": null,
-    "tag": "oversteek-utrecht"
+    "tag": "wijshetaan-utrecht"
   },
   "snelheden": {
     "wfs": "https://services.geodata-utrecht.nl/geoserver/v01_1_mobiliteit/wfs",

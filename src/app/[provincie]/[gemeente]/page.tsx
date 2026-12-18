@@ -3,7 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { provincie, provincieMeta } from "@/lib/config";
-import { nominatiesVan } from "@/lib/nominaties";
+import { nominatiesVan, plekLabel } from "@/lib/nominaties";
 import { fase, periode } from "@/lib/fase";
 import { Nomineren } from "@/components/Kaarten";
 import Stapel, { Punt } from "@/components/Stapel";
@@ -20,7 +20,7 @@ function gemeenteNaam(prov: string, slug: string) {
 export async function generateMetadata({ params }: Params) {
   const p = await params;
   const naam = gemeenteNaam(p.provincie, p.gemeente);
-  return { title: naam ? `De gevaarlijkste oversteek van ${naam} | CDA` : "Niet gevonden" };
+  return { title: naam ? `Wijs het aan in ${naam} | CDA` : "Niet gevonden" };
 }
 
 export default async function GemeentePagina({ params }: Params) {
@@ -40,23 +40,23 @@ export default async function GemeentePagina({ params }: Params) {
         <div className="wrap held__in" style={{ gridTemplateColumns: "1fr", paddingBottom: "1.5rem" }}>
           <div>
             <p className="klein"><Link href={`/${prov}`}>{cfg.naam}</Link></p>
-            <Stapel regels={["De gevaarlijkste oversteek", `van ${naam}`]} />
+            <Stapel regels={["Wijs het aan", `in ${naam}`]} />
             {f === "open" && (
               <>
                 <h1>Tik de plek aan<Punt /></h1>
-                <p className="lead">Zoek de oversteek op de kaart en tik erop. Alleen de groene wegen doen mee. Dat zijn de provinciale wegen.</p>
+                <p className="lead">Zoek de gevaarlijke plek op de kaart en tik erop. Een oversteek, een kruising, een bocht: alles mag. Alleen de groene wegen doen mee. Dat zijn de provinciale wegen.</p>
               </>
             )}
             {f === "voor" && (
               <>
                 <h1>Bijna open<Punt /></h1>
-                <p className="lead">Nomineren kan van {periode} 2027. Bekijk alvast de provinciale wegen in {naam}.</p>
+                <p className="lead">Aanwijzen kan van {periode} 2027. Bekijk alvast de provinciale wegen in {naam}.</p>
               </>
             )}
             {f !== "open" && f !== "voor" && (
               <>
                 <h1>De uitslag<Punt /></h1>
-                <p className="lead">Nomineren is gesloten. Hieronder zie je welke oversteek de meeste steun kreeg.</p>
+                <p className="lead">Aanwijzen is gesloten. Hieronder zie je welke plek de meeste steun kreeg.</p>
               </>
             )}
           </div>
@@ -69,22 +69,23 @@ export default async function GemeentePagina({ params }: Params) {
           gemeente={slug}
           gemeenteNaam={naam}
           open={f === "open"}
-          nominaties={nominaties.map(({ id, lngLat, weg, straat, steun, woonplaats, waarom }) => ({ id, lngLat, weg, straat, steun, woonplaats, waarom }))}
+          nominaties={nominaties.map(({ id, lngLat, weg, straat, steun, woonplaats, waarom, soort }) => ({ id, lngLat, weg, straat, steun, woonplaats, waarom, soort }))}
         />
       </section>
 
       <section className="wrap sectie">
         <h2>
-          Nominaties in {naam}<Punt />
+          Aangewezen in {naam}<Punt />
         </h2>
         {nominaties.length === 0 ? (
-          <p className="lead">Er zijn nog geen nominaties in {naam}. Wees de eerste.</p>
+          <p className="lead">Nog niemand heeft hier een plek aangewezen. Wees de eerste.</p>
         ) : (
           <ol className="lijst">
             {nominaties.map((n, i) => (
               <li key={n.id} className={`nominatie${i === 0 ? " nominatie--1" : ""}`} id={`n-${n.id}`}>
                 <span className="nominatie__nr" aria-hidden="true">{i + 1}</span>
                 <h3>
+                  <span className="plektag">{plekLabel(n.soort)}</span>
                   {n.weg ?? n.straat ?? "Provinciale weg"}
                   {n.weg && n.straat ? `, ${n.straat}` : ""}
                 </h3>

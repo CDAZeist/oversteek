@@ -11,6 +11,18 @@ export const WIE: { id: Wie; label: string }[] = [
   { id: "anders", label: "Anders" },
 ];
 
+export type Plek = "oversteek" | "kruising" | "rotonde" | "bocht" | "fietspad" | "inhalen" | "anders";
+export const PLEKKEN: { id: Plek; label: string }[] = [
+  { id: "oversteek", label: "Oversteek" },
+  { id: "kruising", label: "Kruising" },
+  { id: "rotonde", label: "Rotonde" },
+  { id: "bocht", label: "Bocht" },
+  { id: "fietspad", label: "Fietspad langs de weg" },
+  { id: "inhalen", label: "Inhalen" },
+  { id: "anders", label: "Anders" },
+];
+export const plekLabel = (p: Plek) => PLEKKEN.find((x) => x.id === p)?.label ?? "Anders";
+
 export type Nominatie = {
   id: string;
   provincie: string;
@@ -19,6 +31,7 @@ export type Nominatie = {
   weg: string | null;
   straat: string | null;
   wvk: number;
+  soort: Plek;
   waarom: string;
   wie: Wie[];
   woonplaats: string | null;

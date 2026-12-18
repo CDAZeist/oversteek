@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const extra = JSON.parse(String(fd.get("extra") ?? "{}"));
   const persoon = leesPersoon(fd);
   if (typeof persoon === "string") return Response.json({ fout: persoon }, { status: 400 });
-  // Stap 4: pas tellen na klik in de bevestigingsmail, en één steun per e-mailadres per oversteek.
+  // Stap 4: pas tellen na klik in de bevestigingsmail, en één steun per e-mailadres per plek.
   const n = steun(String(extra.nominatie));
   if (!n) return Response.json({ fout: "Deze nominatie bestaat niet." }, { status: 404 });
   return Response.json({ id: n.id });

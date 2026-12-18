@@ -1,6 +1,6 @@
-# De gevaarlijkste oversteek van jouw gemeente
+# Wijs het aan. (wijshetaan.nl)
 
-Campagnesite van het CDA voor de Provinciale Statenverkiezingen van 17 maart 2027.
+Campagnesite van het CDA: inwoners wijzen gevaarlijke plekken op provinciale wegen aan voor de Provinciale Statenverkiezingen van 17 maart 2027.
 
 ## Installeren
 

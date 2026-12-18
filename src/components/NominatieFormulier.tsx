@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { WIE } from "@/lib/nominaties";
+import { PLEKKEN, WIE } from "@/lib/nominaties";
 import { Pijl } from "./Iconen";
 
 type Props =
@@ -35,6 +35,17 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
     <form onSubmit={verstuur} className="formulier" aria-label={soort === "nominatie" ? "Nominatie" : "Steun"}>
       {soort === "nominatie" && (
         <>
+          <fieldset className="veld">
+            <legend>Wat voor plek is het?</legend>
+            <div className="vinkjes">
+              {PLEKKEN.map((p) => (
+                <label key={p.id} className="vinkpil">
+                  <input type="radio" name="soort" value={p.id} required />
+                  <span>{p.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="veld">
             <label htmlFor="waarom">Waarom is het hier gevaarlijk?</label>
             <textarea id="waarom" name="waarom" required maxLength={500} aria-describedby="waarom-hint" onChange={(e) => setTekens(e.target.value.length)} />
@@ -67,7 +78,7 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
       <div className="veld">
         <label htmlFor="email">E-mailadres</label>
         <input id="email" name="email" type="email" autoComplete="email" required />
-        <span className="hint">Je krijgt een mail. Pas na de klik in die mail telt je {soort === "nominatie" ? "nominatie" : "steun"}.</span>
+        <span className="hint">Je krijgt een mail. Pas na de klik in die mail telt je {soort === "nominatie" ? "plek" : "steun"}.</span>
       </div>
       <div className="veld">
         <label htmlFor="postcode">Postcode</label>
@@ -84,7 +95,7 @@ export default function NominatieFormulier({ soort, extra, onKlaar }: Props) {
       {fout && <p className="melding" role="alert">{fout}</p>}
       <p>
         <button className="knop knop--blok" disabled={bezig}>
-          {soort === "nominatie" ? "Nomineer deze oversteek" : "Steun deze oversteek"} <Pijl />
+          {soort === "nominatie" ? "Wijs deze plek aan" : "Steun deze plek"} <Pijl />
         </button>
       </p>
       <p className="hint">

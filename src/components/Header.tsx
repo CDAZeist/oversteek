@@ -11,7 +11,7 @@ export default function Header() {
             <Logo className="logo" titel="CDA" />
           </a>
           <Link href="/" className="kop__naam" style={{ textDecoration: "none" }}>
-            De gevaarlijkste oversteek
+            Wijs het aan<span className="punt">.</span>
             <small>Een actie van het CDA</small>
           </Link>
         </div>

@@ -17,26 +17,27 @@ export default function Home() {
       <section className="held">
         <div className="wrap held__in">
           <div>
-            <Stapel regels={["De gevaarlijkste", "oversteek"]} />
+            <Stapel regels={["Gevaarlijk op", "de N-weg?"]} />
             <h1>
-              Jij weet waar het misgaat<Punt />
+              Wijs het aan<Punt />
             </h1>
             <p className="lead">
-              Auto&apos;s die hard rijden. Kinderen die naar school fietsen. Een trekker die net de hoek om komt. Jij kent de plek waar
-              oversteken eng is. Nomineer die plek. Bij de winnaar in jouw gemeente staat onze kandidaat in de ochtendspits.
+              Een oversteek waar kinderen moeten rennen. Een kruising zonder overzicht. Een bocht waar auto&apos;s te hard gaan. Jij
+              kent de plek waar het misgaat. Wijs hem aan op de kaart. Bij de winnaar in jouw gemeente staat onze kandidaat in de
+              ochtendspits.
             </p>
             <div className="knoppen">
               <Link className="knop" href="#kies">
-                Nomineer jouw oversteek <Pijl />
+                Wijs jouw plek aan <Pijl />
               </Link>
               <Link className="knop knop--rand" href="#zo-werkt-het">
                 Zo werkt het <Pijl />
               </Link>
             </div>
             <p className="klein" style={{ marginTop: "1rem" }}>
-              {f === "voor" && `Nomineren kan van ${periode} 2027.`}
-              {f === "open" && "Nomineren kan tot en met 31 januari."}
-              {(f === "gesloten" || f === "uitslag") && "Nomineren is gesloten. Bekijk de winnaar in jouw gemeente."}
+              {f === "voor" && `Aanwijzen kan van ${periode} 2027.`}
+              {f === "open" && "Aanwijzen kan tot en met 31 januari."}
+              {(f === "gesloten" || f === "uitslag") && "Aanwijzen is gesloten. Bekijk de winnaar in jouw gemeente."}
             </p>
           </div>
           <HeldBeeld />
@@ -52,7 +53,7 @@ export default function Home() {
             <li>
               <div>
                 <h3>Tik de plek aan<Punt /></h3>
-                <p>Zoek de oversteek op de kaart van jouw gemeente. Het moet een provinciale weg zijn.</p>
+                <p>Zoek de gevaarlijke plek op de kaart van jouw gemeente. Het moet op een provinciale weg liggen.</p>
               </div>
             </li>
             <li>
@@ -64,7 +65,7 @@ export default function Home() {
             <li>
               <div>
                 <h3>Vraag om steun<Punt /></h3>
-                <p>Deel je nominatie met buren en vrienden. De oversteek met de meeste steun wint.</p>
+                <p>Deel jouw plek met buren en vrienden. De plek met de meeste steun wint.</p>
               </div>
             </li>
           </ol>

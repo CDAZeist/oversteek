@@ -1,5 +1,5 @@
 // Eigen illustratie in plaats van een stockfoto: een stukje kaart met een provinciale weg,
-// een zebrapad en een oranje pin. Vervang later door een echte foto van een oversteek.
+// een zebrapad en een oranje pin. Vervang later door een echte foto van een gevaarlijke plek.
 export default function HeldBeeld() {
   return (
     <div className="held__beeld" aria-hidden="true">

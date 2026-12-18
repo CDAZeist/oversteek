@@ -69,7 +69,7 @@ export default function ProvincieKaart({ provincie }: { provincie: string }) {
         <li><i className="weg" />Provinciale weg</li>
         <li><i className="grens" />Gemeentegrens</li>
       </ul>
-      <p className="hint">Tik op een gemeente om daar een oversteek te nomineren.</p>
+      <p className="hint">Tik op een gemeente om daar een gevaarlijke plek aan te wijzen.</p>
     </>
   );
 }

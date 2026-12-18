@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { provincie, provincieMeta, provincies } from "@/lib/config";
-import { nominatiesVan } from "@/lib/nominaties";
+import { nominatiesVan, plekLabel } from "@/lib/nominaties";
 import { ProvincieKaart } from "@/components/Kaarten";
 import AanmeldFormulier from "@/components/AanmeldFormulier";
 import GemeenteKiezer from "@/components/GemeenteKiezer";
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ provincie: string }> }) {
   const cfg = provincie((await params).provincie);
-  return { title: cfg ? `De gevaarlijkste oversteek van ${cfg.naam} | CDA` : "Niet gevonden" };
+  return { title: cfg ? `Wijs het aan in ${cfg.naam} | CDA` : "Niet gevonden" };
 }
 
 export default async function ProvinciePagina({ params }: { params: Promise<{ provincie: string }> }) {
@@ -49,7 +49,7 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
       <section className="held">
         <div className="wrap held__in" style={{ gridTemplateColumns: "1fr" }}>
           <div>
-            <Stapel regels={["De gevaarlijkste oversteek", `van ${cfg.naam}`]} />
+            <Stapel regels={["Wijs het aan", `in ${cfg.naam}`]} />
             <h1>
               Waar is het hier gevaarlijk<span className="punt" aria-hidden="true">?</span>
             </h1>
@@ -79,8 +79,8 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
                   <ol>
                     {perGemeente.get(g.slug)!.slice(0, 3).map((n) => (
                       <li key={n.id}>
-                        {n.weg ?? n.straat ?? "Provinciale weg"}
-                        {n.weg && n.straat ? `, ${n.straat}` : ""}: <strong>{n.steun}</strong> steun
+                        {plekLabel(n.soort)} op de {n.weg ?? n.straat ?? "provinciale weg"}
+                        {n.weg && n.straat ? ` (${n.straat})` : ""}: <strong>{n.steun}</strong> steun
                       </li>
                     ))}
                   </ol>

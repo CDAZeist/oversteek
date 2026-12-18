@@ -48,9 +48,9 @@ export function afstandMeter(a: [number, number], b: [number, number]) {
 }
 
 export const UITLEG: Record<"buiten-gemeente" | "rijksweg" | "geen-provinciale-weg", string> = {
-  "buiten-gemeente": "Deze plek ligt buiten de gemeente. Kies een oversteek binnen de gemeente, of ga naar de pagina van de andere gemeente.",
+  "buiten-gemeente": "Deze plek ligt buiten de gemeente. Kies een plek binnen de gemeente, of ga naar de pagina van de andere gemeente.",
   rijksweg:
-    "Deze weg is van het Rijk, niet van de provincie. De provincie kan hier niets aan doen. Kies een oversteek op een groene weg.",
+    "Deze weg is van het Rijk, niet van de provincie. De provincie kan hier niets aan doen. Kies een plek op een groene weg.",
   "geen-provinciale-weg":
     "Deze plek ligt niet op een provinciale weg. Wij vragen naar provinciale wegen, omdat de provincie daarover beslist. Over andere wegen beslist de gemeenteraad of het waterschap. Tik op een groene weg.",
 };
