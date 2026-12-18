@@ -171,9 +171,7 @@ export default function Nomineren({ provincie, gemeente, gemeenteNaam, open, nom
                 {stap.uitslag.weg && stap.uitslag.straat ? `, ${stap.uitslag.straat}` : ""}.
               </strong>
               <p>
-                Op dit stuk weg zijn sinds {campagne.ongevallenVanafJaar} {stap.uitslag.ongevallen}{" "}
-                {stap.uitslag.ongevallen === 1 ? "geregistreerd ongeval" : "geregistreerde ongevallen"}.
-                {stap.uitslag.snelheid ? ` Je mag hier ${stap.uitslag.snelheid} km per uur.` : ""}
+                {stap.uitslag.snelheid ? `Je mag hier ${stap.uitslag.snelheid} km per uur. ` : ""}Vertel hieronder waarom het hier gevaarlijk is.
               </p>
             </div>
             <NominatieFormulier
