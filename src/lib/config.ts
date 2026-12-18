@@ -2,7 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import campagne from "../../config/campagne.json";
 
-export type Kandidaat = { naam: string; foto?: string; quote?: string; gemeenten: string[] };
+export type Kandidaat = {
+  plek: number;
+  naam: string;
+  woonplaats: string;
+  /** Gemeenten waar deze kandidaat bij de spitsactie staat. Standaard de woongemeente. */
+  gemeenten: string[];
+  lijsttrekker?: boolean;
+  foto?: string | null;
+  quote?: string | null;
+};
 export type Contactpersoon = { naam: string; email?: string; telefoon?: string };
 export type ProvincieConfig = {
   slug: string;

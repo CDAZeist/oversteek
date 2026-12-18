@@ -13,6 +13,158 @@
     "typeName": "v01_1_mobiliteit:Regimesnelheden",
     "bron": "Regimesnelheden 2024, Provincie Utrecht (publiek domein)"
   },
-  "kandidaten": [],
+  "kandidaten": [
+    {
+      "plek": 1,
+      "naam": "Matthijs Buijs",
+      "woonplaats": "Amersfoort",
+      "gemeenten": [
+        "amersfoort"
+      ],
+      "lijsttrekker": true,
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 2,
+      "naam": "Marlies Welschen",
+      "woonplaats": "Zeist",
+      "gemeenten": [
+        "zeist"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 3,
+      "naam": "Martijn Koren",
+      "woonplaats": "Bilthoven",
+      "gemeenten": [
+        "de-bilt"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 4,
+      "naam": "Josien de Reuver",
+      "woonplaats": "Houten",
+      "gemeenten": [
+        "houten"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 5,
+      "naam": "Rumo van Aalst",
+      "woonplaats": "Woerden",
+      "gemeenten": [
+        "woerden"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 6,
+      "naam": "Rody van der Pouw-Kraan",
+      "woonplaats": "Mijdrecht",
+      "gemeenten": [
+        "de-ronde-venen"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 7,
+      "naam": "Hans van Tricht",
+      "woonplaats": "Bunschoten-Spakenburg",
+      "gemeenten": [
+        "bunschoten"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 8,
+      "naam": "Judith van Putten",
+      "woonplaats": "Houten",
+      "gemeenten": [
+        "houten"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 9,
+      "naam": "Radj Ramcharan",
+      "woonplaats": "Utrecht",
+      "gemeenten": [
+        "utrecht"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 10,
+      "naam": "Chantal Hakbijl",
+      "woonplaats": "Utrecht",
+      "gemeenten": [
+        "utrecht"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 11,
+      "naam": "Anja Fricke",
+      "woonplaats": "Utrecht",
+      "gemeenten": [
+        "utrecht"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 12,
+      "naam": "Hans Polinder",
+      "woonplaats": "Veenendaal",
+      "gemeenten": [
+        "veenendaal"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 13,
+      "naam": "Klaas Louis Springer",
+      "woonplaats": "Utrecht",
+      "gemeenten": [
+        "utrecht"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 14,
+      "naam": "Daphne Boeve-de Kruif",
+      "woonplaats": "Amersfoort",
+      "gemeenten": [
+        "amersfoort"
+      ],
+      "foto": null,
+      "quote": null
+    },
+    {
+      "plek": 15,
+      "naam": "Elise Hordijk",
+      "woonplaats": "Utrecht",
+      "gemeenten": [
+        "utrecht"
+      ],
+      "foto": null,
+      "quote": null
+    }
+  ],
   "contactpersonen": {}
 }

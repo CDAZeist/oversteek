@@ -31,7 +31,7 @@ export default async function GemeentePagina({ params }: Params) {
   if (!fs.existsSync(path.join(process.cwd(), "public", "data", prov, "gemeente", `${slug}.json`))) notFound();
 
   const nominaties = nominatiesVan(prov, slug);
-  const kandidaat = cfg.kandidaten.find((k) => k.gemeenten.includes(slug));
+  const kandidaten = cfg.kandidaten.filter((k) => k.gemeenten.includes(slug)).sort((a, b) => a.plek - b.plek);
   const f = fase();
 
   return (
@@ -101,9 +101,14 @@ export default async function GemeentePagina({ params }: Params) {
       <section className="vlak sectie">
         <div className="wrap">
           <h2>
-            Onze kandidaat<Punt />
+            {kandidaten.length > 1 ? `Onze kandidaten uit ${naam}` : "Onze kandidaat"}<Punt />
           </h2>
-          <Kandidaat kandidaat={kandidaat} plaats={naam} />
+          {kandidaten.length === 0 ? (
+            <Kandidaat plaats={naam} />
+          ) : (
+            kandidaten.map((k) => <Kandidaat key={k.plek} kandidaat={k} plaats={naam} />)
+          )}
+          <p style={{ marginTop: "2rem" }}><Link href={`/${prov}#kandidaten`}>Bekijk al onze kandidaten in {cfg.naam}</Link></p>
         </div>
       </section>
     </>

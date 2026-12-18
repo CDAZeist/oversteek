@@ -6,7 +6,7 @@ import { ProvincieKaart } from "@/components/Kaarten";
 import AanmeldFormulier from "@/components/AanmeldFormulier";
 import GemeenteKiezer from "@/components/GemeenteKiezer";
 import Stapel, { Punt } from "@/components/Stapel";
-import Kandidaat from "@/components/Kandidaat";
+import Kandidaat, { KandidaatKaart } from "@/components/Kandidaat";
 import { Terug } from "@/components/Iconen";
 
 export const dynamic = "force-dynamic";
@@ -90,19 +90,20 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
         )}
       </section>
 
-      <section className="vlak sectie">
+      <section className="vlak sectie" id="kandidaten">
         <div className="wrap">
           <h2>
             Onze kandidaten<Punt />
           </h2>
+          <p className="lead">Zij willen namens jou in de Provinciale Staten. Bij de winnaar in hun gemeente staan zij in de ochtendspits.</p>
           {cfg.kandidaten.length === 0 ? (
             <Kandidaat plaats={cfg.naam} />
           ) : (
-            <ul className="lijst">
-              {cfg.kandidaten.map((k) => (
-                <li key={k.naam}><Kandidaat kandidaat={k} plaats={cfg.naam} /></li>
+            <ol className="kandidaten">
+              {[...cfg.kandidaten].sort((a, b) => a.plek - b.plek).map((k) => (
+                <KandidaatKaart key={k.plek} k={k} />
               ))}
-            </ul>
+            </ol>
           )}
         </div>
       </section>

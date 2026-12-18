@@ -221,3 +221,17 @@ fieldset.veld { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
 .melding, .nominatie { overflow-wrap: anywhere; min-width: 0; }
 .nominatie > * { min-width: 0; }
 @media (max-width: 55.99rem) { .held__beeld { width: min(80%, 20rem); } }
+.portret .initialen { font-family: var(--kop); font-weight: 900; font-size: 2.75rem; color: var(--blauw); }
+.portret--klein { width: 5.5rem; }
+.portret--klein::before { transform: translate(-8%, 8%); }
+.portret--klein .initialen { font-size: 1.5rem; }
+.kandidaten { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: 1fr; }
+@media (min-width: 30rem) { .kandidaten { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .kandidaten { grid-template-columns: repeat(3, 1fr); } }
+.kkaart { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; }
+.kkaart h3 { font-size: 1.05rem; margin: .3rem 0 0; }
+.kkaart p { margin: 0; }
+.kkaart__nr { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .4rem; border-radius: 999px; background: var(--blauw); color: var(--wit); font-family: var(--kop); font-weight: 900; font-size: .9rem; margin-right: .35rem; }
+.kkaart__label { display: inline-block; background: var(--groen); color: var(--blauw-donker); font-family: var(--kop); font-weight: 900; font-size: .75rem; text-transform: uppercase; padding: .3rem .5rem; vertical-align: middle; }
+.kandidaat + .kandidaat { margin-top: 2.5rem; }
+.portret .leeg { background: var(--wit); }
